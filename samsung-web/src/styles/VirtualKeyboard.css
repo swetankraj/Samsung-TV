@@ -1,0 +1,127 @@
+/* Virtual Keyboard Styles */
+
+.virtual-keyboard-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5vh;
+  flex: 0 0 36vw; /* narrower keyboard width */
+  max-width: 36vw;
+  align-self: flex-start;
+}
+
+.virtual-keyboard {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5vh;
+}
+
+.keyboard-row {
+  display: flex;
+  gap: 0.4vw;
+  justify-content: flex-start;
+}
+
+/* Keyboard Keys */
+.key {
+  min-width: clamp(28px, 2vw, 38px);
+  height: clamp(28px, 2.8vh, 40px);
+  background-color: #3a4d54;
+  color: #ffffff;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  font-size: clamp(9px, 0.8vw, 12px);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Averta Std', Arial, sans-serif;
+  text-transform: lowercase;
+}
+
+.key:hover {
+  background-color: #4a5d64;
+}
+
+/* Focused Key - White background */
+.key-focused {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+}
+
+/* Special Keys */
+.key-special {
+  background-color: #2a3d44;
+  font-size: clamp(7px, 0.65vw, 10px);
+  text-transform: uppercase;
+}
+
+/* Enter Button - Blue/Darker */
+.key-enter {
+  background-color: #2d5a6f;
+  min-width: clamp(45px, 3vw, 58px);
+  padding: 0 clamp(12px, 1.2vw, 20px); /* extra horizontal padding */
+  text-transform: uppercase;
+}
+
+.key-enter.key-focused {
+  background-color: #2d5a6f !important;
+  color: #ffffff !important;
+  border: 2px solid #ffffff;
+}
+
+/* Space Bar */
+.key-space {
+  min-width: clamp(100px, 7vw, 140px);
+}
+
+/* Active State (like Shift) */
+.key-active {
+  background-color: #4a7a8f;
+}
+
+/* Empty Key (placeholder) */
+.key-empty {
+  background-color: transparent !important;
+  cursor: default !important;
+  border: none !important;
+}
+
+/* Action Buttons */
+.keyboard-actions {
+  display: flex;
+  gap: 2vw;
+  flex-shrink: 0;
+  margin-top: 0.5vh;
+  align-items: center;
+  justify-content: center; /* center Back and Next */
+}
+
+.action-btn {
+  flex: 1;
+  padding: clamp(9px, 1vh, 14px) clamp(18px, 1.8vw, 30px);
+  font-size: clamp(10px, 0.9vw, 13px);
+  font-weight: 600;
+  background-color: transparent;
+  color: #ffffff;
+  border: 1px solid #ffffff;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  text-transform: uppercase;
+  font-family: 'Averta Std', Arial, sans-serif;
+  line-height: 1.4;
+}
+
+.action-btn-focused {
+  background-color: #dcec18;
+  color: #000000;
+  border-color: #dcec18;
+}
+
+.action-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+

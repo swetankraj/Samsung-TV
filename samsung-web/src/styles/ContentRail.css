@@ -1,0 +1,39 @@
+/* Content Rail Styles */
+
+.content-rail {
+  margin-bottom: 3vh;
+  flex-shrink: 0;
+  scroll-margin-top: 2vh;
+}
+
+.content-rail-header {
+  margin-bottom: 1.5vh;
+  padding: 0 3vw;
+}
+
+.content-rail-title {
+  font-size: clamp(18px, 1.8vw, 26px);
+  font-weight: 600;
+  margin: 0;
+  color: #ffffff;
+  font-family: 'Averta Std', 'Montserrat', 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  transition: color 0.2s ease;
+}
+
+.content-rail-scroll {
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE/Edge */
+}
+
+.content-rail-scroll::-webkit-scrollbar {
+  display: none; /* Chrome/Safari */
+}
+
+.content-rail-items {
+  display: flex;
+  gap: 1.2vw;
+  padding: 0 3vw 1vh 3vw;
+}
+

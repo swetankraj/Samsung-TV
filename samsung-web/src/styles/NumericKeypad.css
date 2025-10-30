@@ -1,0 +1,128 @@
+/* Numeric Keypad Styles */
+
+.numeric-keypad-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5vh;
+  width: 100%;
+}
+
+.numeric-keypad {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2vh;
+}
+
+.keypad-row {
+  display: flex;
+  gap: 1.2vw;
+}
+
+.key {
+  width: clamp(80px, 6vw, 110px);
+  height: clamp(70px, 6.5vh, 95px);
+  background-color: #3a4d54;
+  color: #ffffff;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  font-size: clamp(28px, 2.5vw, 38px);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Averta Std', Arial, sans-serif;
+}
+
+.key:hover:not(.key-empty) {
+  background-color: #4a5d64;
+}
+
+.key-focused {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+}
+
+.key-backspace {
+  background-color: #2d5a6f;
+  font-size: clamp(24px, 2.2vw, 32px);
+}
+
+.key-empty {
+  background-color: transparent;
+  cursor: default;
+  visibility: hidden;
+}
+
+/* Resend OTP Button */
+.resend-btn {
+  width: 100%;
+  padding: clamp(12px, 1.5vh, 20px);
+  font-size: clamp(15px, 1.5vw, 21px);
+  font-weight: 600;
+  background-color: transparent;
+  color: #ffffff;
+  border: 1px solid #ffffff;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  text-transform: uppercase;
+  font-family: 'Averta Std', Arial, sans-serif;
+}
+
+.resend-btn-focused {
+  background-color: #dcec18;
+  color: #000000;
+  border-color: #dcec18;
+}
+
+.resend-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* OR Divider */
+.keypad-divider {
+  display: flex;
+  align-items: center;
+  margin: 1vh 0;
+}
+
+.keypad-divider::before,
+.keypad-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: #ffffff;
+}
+
+.keypad-divider span {
+  padding: 0 2vw;
+  font-size: clamp(14px, 1.4vw, 19px);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* Login with Password Button */
+.login-password-btn {
+  width: 100%;
+  padding: clamp(12px, 1.5vh, 20px);
+  font-size: clamp(15px, 1.5vw, 21px);
+  font-weight: 600;
+  background-color: transparent;
+  color: #ffffff;
+  border: 1px solid #ffffff;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  text-transform: uppercase;
+  font-family: 'Averta Std', Arial, sans-serif;
+}
+
+.login-password-btn-focused {
+  background-color: #dcec18;
+  color: #000000;
+  border-color: #dcec18;
+}
+

@@ -1,0 +1,369 @@
+/* Activation Screen - Row-based Layout */
+
+.activation-screen {
+  width: 100vw;
+  height: 100vh;
+  background-color: #082125;
+  color: #ffffff;
+  font-family: 'Averta Std', 'Arial', sans-serif;
+  overflow: hidden;
+  padding: 5vw;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 1vh;
+}
+
+/* Loading State */
+.activation-screen.loading,
+.activation-screen.error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 30px;
+}
+
+.loading-spinner {
+  width: 80px;
+  height: 80px;
+  border: 6px solid rgba(255, 255, 255, 0.2);
+  border-top-color: #dcec18;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.loading-text {
+  font-size: 24px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* Error State */
+.error-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+}
+
+.error-text {
+  font-size: 28px;
+  color: #ff4444;
+  max-width: 600px;
+}
+
+.retry-button {
+  padding: 20px 60px;
+  font-size: 22px;
+  font-weight: 600;
+  background: #dcec18;
+  color: #000;
+  border: 2px solid #dcec18;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+}
+
+.retry-button.focused {
+  transform: scale(1.05);
+}
+
+/* ROW 1: Header - Title and Logo */
+.row-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-shrink: 0;
+  margin-bottom: 2vh;
+}
+
+.activation-title {
+  font-size: clamp(18px, 2vw, 28px);
+  font-weight: 600;
+  margin: 0;
+  line-height: 1.44;
+  font-family: 'Averta Std';
+  color: #fff;
+  text-align: left;
+  display: inline-block;
+  flex: 1;
+}
+
+.logo-top-right {
+  height: clamp(50px, 6vh, 80px);
+  width: auto;
+  flex-shrink: 0;
+}
+
+/* ROW 2: Main Content - Steps and QR Code */
+.row-content {
+  display: flex;
+  gap: 4vw;
+  flex: 1;
+  overflow: hidden;
+  margin-bottom: 0;
+  align-items: center;
+}
+
+.content-left {
+  flex: 0 0 50%;
+  display: flex;
+  flex-direction: column;
+  gap: 6vh;
+}
+
+.content-right {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 1.2vh;
+}
+
+/* Steps */
+.step {
+  display: flex;
+  gap: 1.5vw;
+  align-items: flex-start;
+}
+
+.step-number {
+  width: clamp(40px, 3.5vw, 52px);
+  height: clamp(40px, 3.5vw, 52px);
+  border: 1px solid #ffffff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(18px, 2vw, 26px);
+  font-weight: 600;
+  flex-shrink: 0;
+  line-height: 1.44;
+}
+
+.step-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8vh;
+}
+
+.step-content-center {
+  justify-content: center;
+}
+
+.step-content-center .step-text {
+  align-self: center;
+  text-align: center;
+}
+
+.step-text {
+  font-size: clamp(13px, 1.3vw, 18px);
+  margin: 0;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.activation-url {
+  background: transparent;
+  border: 1px solid #ffffff;
+  padding: 1.8vh 2.2vw;
+  border-radius: 4px;
+  font-size: clamp(14px, 1.4vw, 19px);
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  line-height: 1;
+  display: inline-block;
+  align-self: flex-start;
+  width: auto;
+}
+
+.activation-code {
+  display: flex;
+  gap: 1vw;
+}
+
+.code-box {
+  width: clamp(50px, 4.5vw, 68px);
+  height: clamp(50px, 4.5vw, 68px);
+  background: transparent;
+  border: 1px solid #ffffff;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(28px, 2.8vw, 36px);
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 0.8;
+}
+
+/* Status */
+.activation-status {
+  display: flex;
+  align-items: center;
+  gap: 1vw;
+  margin-top: auto;
+}
+
+.status-dot {
+  width: 14px;
+  height: 14px;
+  background: #dcec18;
+  border-radius: 50%;
+}
+
+.status-dot.pulsing {
+  animation: dotPulse 1.5s infinite;
+}
+
+@keyframes dotPulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(1.2);
+  }
+}
+
+.status-text {
+  font-size: clamp(13px, 1.3vw, 18px);
+  color: #dcec18;
+  margin: 0;
+  font-weight: 600;
+}
+
+/* QR Code */
+.qr-code-container {
+  background: #ffffff;
+  padding: 1.5vw;
+  border-radius: 4px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-start;
+}
+
+.qr-code-container svg {
+  width: 100% !important;
+  height: auto !important;
+  max-width: 300px;
+}
+
+.qr-hint {
+  font-size: clamp(12px, 1.2vw, 16px);
+  color: rgba(255, 255, 255, 0.8);
+  text-align: left;
+  margin: 0;
+}
+
+/* ROW 3: OR Divider - Full Width */
+.row-divider {
+  flex-shrink: 0;
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+.divider::before,
+.divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: #ffffff;
+}
+
+.divider span {
+  padding: 0 2vw;
+  font-size: clamp(13px, 1.3vw, 18px);
+  color: #ffffff;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+/* ROW 4: Login Buttons - 50% Each */
+.row-buttons {
+  display: flex;
+  gap: 6vw;
+  flex-shrink: 0;
+  width: 100%;
+}
+
+.btn {
+  flex: 1;
+  padding: clamp(10px, 1.2vh, 16px) clamp(30px, 3vw, 50px);
+  font-size: clamp(14px, 1.4vw, 19px);
+  font-weight: 600;
+  border: 1px solid #ffffff;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  line-height: 1.5;
+}
+
+.btn-password {
+  background-color: transparent;
+  color: #ffffff;
+  border-color: #ffffff;
+}
+
+.btn-password.focused {
+  background-color: #dcec18;
+  color: #000000;
+  border-color: #dcec18;
+}
+
+.btn-otp {
+  background-color: transparent;
+  color: #ffffff;
+  border-color: #ffffff;
+}
+
+.btn-otp.focused {
+  background-color: #dcec18;
+  color: #000000;
+  border-color: #dcec18;
+}
+
+/* Responsive Adjustments */
+@media (max-height: 900px) {
+  .activation-screen {
+    padding: 2vh 4vw;
+    gap: 1.5vh;
+  }
+  
+  .activation-title {
+    font-size: clamp(18px, 2vw, 28px);
+  }
+  
+  .step {
+    margin-bottom: 0.8vh;
+  }
+}
+
+@media (max-width: 1600px) {
+  .row-content {
+    gap: 3vw;
+  }
+  
+  .row-buttons {
+    gap: 2vw;
+  }
+}

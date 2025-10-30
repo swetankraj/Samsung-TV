@@ -1,0 +1,69 @@
+/* Hero Carousel Styles */
+
+.hero-container {
+  position: relative;
+  width: 100%;
+  height: clamp(300px, 40vh, 500px);
+  margin-bottom: 3vh;
+  overflow: hidden;
+}
+
+.hero-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-gradient {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 60%;
+  background: linear-gradient(to top, #082125 0%, transparent 100%);
+}
+
+.hero-content {
+  position: absolute;
+  bottom: 3vh;
+  left: 3vw;
+  z-index: 2;
+}
+
+.hero-title {
+  font-size: clamp(28px, 3.5vw, 50px);
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 2vh 0;
+  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
+  font-family: 'Averta Std', 'Montserrat', 'Inter', 'Helvetica Neue', Arial, sans-serif;
+}
+
+/* Pagination Dots */
+.hero-dots {
+  display: flex;
+  gap: 0.6vw;
+}
+
+.hero-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.4);
+  transition: all 0.3s ease;
+}
+
+.hero-dot-active {
+  background: #dcec18;
+  width: 24px;
+  border-radius: 4px;
+}
+

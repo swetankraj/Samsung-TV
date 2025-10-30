@@ -1,0 +1,79 @@
+/* Home Screen Styles */
+
+.home-screen {
+  width: 100vw;
+  height: 100vh;
+  background-color: #082125;
+  color: #ffffff;
+  font-family: 'Averta Std', 'Montserrat', 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Loading State */
+.home-screen.loading,
+.home-screen.error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2vh;
+}
+
+.home-screen.loading .loading-spinner {
+  width: 60px;
+  height: 60px;
+  border: 4px solid rgba(255, 255, 255, 0.2);
+  border-top-color: #dcec18;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.home-screen.error button {
+  padding: 1.5vh 3vw;
+  font-size: 16px;
+  font-weight: 600;
+  background: #dcec18;
+  color: #000;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+/* Logo */
+.home-logo {
+  position: absolute;
+  top: 2vh;
+  right: 3vw;
+  height: clamp(40px, 5vh, 60px);
+  width: auto;
+  z-index: 100;
+}
+
+/* Main Content Area - Full Width */
+.home-content {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  scroll-behavior: smooth;
+}
+
+.home-content::-webkit-scrollbar {
+  display: none;
+}
+
+/* Content Rails Container */
+.home-rails {
+  flex: 1;
+  padding-bottom: 3vh;
+}
+

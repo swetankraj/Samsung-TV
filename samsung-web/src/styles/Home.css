@@ -1,0 +1,100 @@
+/* Home Screen Styles */
+
+.home-screen {
+  width: 100vw;
+  height: 100vh;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: #000000;
+  position: relative;
+}
+
+/* Iframe */
+.lionsgate-iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+/* Loading Overlay */
+.loading-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #0a2540 0%, #1a3a52 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+  z-index: 1000;
+}
+
+.loading-spinner {
+  width: 80px;
+  height: 80px;
+  border: 6px solid rgba(255, 255, 255, 0.2);
+  border-top-color: #c8ff00;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.loading-text {
+  font-size: 24px;
+  color: rgba(255, 255, 255, 0.8);
+  font-family: 'Arial', sans-serif;
+}
+
+/* Error State */
+.home-screen.error {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #0a2540 0%, #1a3a52 100%);
+}
+
+.error-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+  padding: 40px;
+}
+
+.error-text {
+  font-size: 28px;
+  color: #ff4444;
+  max-width: 600px;
+  text-align: center;
+  font-family: 'Arial', sans-serif;
+}
+
+.retry-button {
+  padding: 20px 60px;
+  font-size: 22px;
+  font-weight: 600;
+  background: #c8ff00;
+  color: #0a2540;
+  border: 3px solid transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  font-family: 'Arial', sans-serif;
+}
+
+.retry-button.focused {
+  transform: scale(1.08);
+  box-shadow: 0 0 30px rgba(200, 255, 0, 0.8);
+}
+
