@@ -1,0 +1,182 @@
+/* Content Card Styles */
+
+.content-card {
+  position: relative;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: transform 0.3s ease, z-index 0s 0.3s;
+}
+
+/* Default Vertical Rail (Portrait - 2:3 ratio) */
+.content-card-vertical {
+  width: 14vw;
+}
+
+/* Top 10 Rail (Smaller portrait cards with large number background) */
+.content-card-top10 {
+  width: 16vw; /* Wider to accommodate large number */
+  display: flex;
+  align-items: flex-end;
+  position: relative;
+}
+
+/* Large Number Background for Top 10 - Stacked behind poster */
+.top10-large-number {
+  position: absolute;
+  left: 0vw;
+  bottom: 0;
+  width: 10vw;
+  height: auto;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.top10-large-number img {
+  width: 100%;
+  height: auto;
+  display: block;
+  opacity: 0.9;
+  filter: drop-shadow(0 0.8vh 1.2vh rgba(0, 0, 0, 0.9));
+}
+
+.content-card-focused .top10-large-number img {
+  opacity: 1;
+  transform: scale(1.08);
+  filter: drop-shadow(0 1vh 2vh rgba(220, 236, 24, 0.6));
+}
+
+/* Horizontal Rail (Landscape - 16:9 ratio) */
+.content-card-horizontal {
+  width: 25vw;
+}
+
+.content-card-focused {
+  transform: scale(1.1);
+  z-index: 10;
+  transition: transform 0.3s ease, z-index 0s 0s;
+}
+
+.content-card-poster {
+  position: relative;
+  width: 100%;
+  background-color: #1a2530;
+  border-radius: 0.3vw;
+  overflow: hidden;
+  border: 0.2vw solid transparent;
+  transition: border-color 0.2s ease;
+  z-index: 2; /* Above large number background */
+}
+
+/* Default aspect ratio - Portrait (2:3) */
+.content-card-vertical .content-card-poster {
+  aspect-ratio: 2 / 3;
+}
+
+/* Top 10 cards with large number - poster overlaps number on right */
+.content-card-top10 .content-card-poster {
+  aspect-ratio: 2 / 3;
+  width: 9.5vw; /* Poster width */
+  margin-left: 5.5vw; /* Shift right to reveal number on left */
+}
+
+/* Horizontal rail aspect ratio - Landscape (16:9) */
+.content-card-horizontal .content-card-poster {
+  aspect-ratio: 16 / 9;
+}
+
+.content-card-focused .content-card-poster {
+  border-color: #dcec18;
+}
+
+/* Top 10 Ranking Number */
+.top10-number {
+  position: absolute;
+  top: -0.6vw;
+  left: -0.6vw;
+  z-index: 5;
+  background: #dcec18;
+  color: #000000;
+  font-size: 2.5vw;
+  font-weight: 900;
+  width: 3.5vw;
+  height: 3.5vw;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0.3vw 0.8vw rgba(0, 0, 0, 0.6);
+  border: 0.2vw solid #000000;
+}
+
+.content-card-focused .top10-number {
+  background: #ffffff;
+  transform: scale(1.15);
+  box-shadow: 0 0.4vw 1.2vw rgba(220, 236, 24, 0.8);
+}
+
+.content-card-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.content-card-image.loaded {
+  opacity: 1;
+}
+
+.content-card-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1vw;
+  text-align: center;
+  font-size: 0.9vw;
+  color: rgba(255, 255, 255, 0.5);
+  font-weight: 600;
+}
+
+/* Progress bar */
+.content-card-progress {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 0.3vh;
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.content-card-progress-bar {
+  height: 100%;
+  background: #dcec18;
+  transition: width 0.3s ease;
+}
+
+/* Info overlay on focus */
+.content-card-info {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent);
+  padding: 1vh 0.8vw;
+  color: #ffffff;
+}
+
+.content-card-title {
+  font-size: 1vw;
+  font-weight: 600;
+  margin: 0 0 0.3vh 0;
+  line-height: 1.2;
+}
+
+.content-card-meta {
+  font-size: 0.8vw;
+  color: rgba(255, 255, 255, 0.8);
+  margin: 0;
+  font-weight: 400;
+}
+

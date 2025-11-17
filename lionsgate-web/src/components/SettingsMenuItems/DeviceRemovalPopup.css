@@ -1,0 +1,84 @@
+/* Device Removal Popup Styles */
+
+.popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.85);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* justify-content: center; */
+  z-index: 9999;
+  padding-top: 20vh;
+  gap: 3vh;
+}
+
+.popup-container {
+  background-color: #1a1a1a;
+  border: 2px solid #D2FF00;
+  border-radius: 8px;
+  padding: 4vh 4vw;
+  max-width: 500px;
+  min-width: 400px;
+  text-align: center;
+}
+
+.popup-title {
+  font-size: clamp(24px, 2.4vw, 32px);
+  font-weight: 600;
+  color: #ffffff;
+  margin: 0 0 2vh 0;
+}
+
+.popup-message {
+  font-size: clamp(16px, 1.6vw, 22px);
+  color: rgba(255, 255, 255, 0.9);
+  margin: 0 0 4vh 0;
+  line-height: 1.5;
+}
+
+.popup-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 2vw;
+  justify-content: center;
+}
+
+.popup-btn {
+  padding: 1.5vh 3vw;
+  font-size: clamp(16px, 1.6vw, 22px);
+  font-weight: 600;
+  border: 2px solid #FFF;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-transform: uppercase;
+  font-family: 'Averta Std', 'Montserrat', 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  min-width: 350px;
+  background-color: #082125;
+  color: #ffffff;
+}
+
+/* .popup-btn-cancel {
+  background-color: transparent;
+  color: #ffffff;
+  border-color: #ffffff;
+}
+
+.popup-btn-delete {
+  background-color: transparent;
+  color: #ff4444;
+  border-color: #ff4444;
+} */
+
+.popup-btn-focused.popup-btn-cancel,
+.popup-btn-focused.popup-btn-delete {
+  background-color: #D2FF00 !important;
+  border-color: #D2FF00 !important;
+  color: #000000 !important;
+  transform: scale(1.05);
+  box-shadow: 0 0 15px rgba(210, 255, 0, 0.3);
+}

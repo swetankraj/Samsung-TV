@@ -1,0 +1,489 @@
+/* TV Detail Screen Styles */
+
+.detail-screen {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  background: #000;
+  overflow: hidden;
+  outline: none;
+}
+
+.detail-logo {
+  position: fixed;
+  top: 40px;
+  right: 60px;
+  height: 40px;
+  z-index: 100;
+}
+
+.detail-content {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+/* Hide scrollbar */
+.detail-content::-webkit-scrollbar {
+  display: none;
+}
+
+.detail-content {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Hero Section */
+.detail-hero {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.detail-hero-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.detail-hero-gradient {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 70%;
+  background: linear-gradient(to top, 
+    rgba(0, 0, 0, 1) 0%, 
+    rgba(0, 0, 0, 0.8) 30%,
+    rgba(0, 0, 0, 0.4) 60%,
+    rgba(0, 0, 0, 0) 100%
+  );
+}
+
+/* Content Info Overlay */
+.detail-info-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100vh;
+  display: flex;
+  align-items: flex-end;
+  padding: 0 80px 80px 80px;
+  pointer-events: none;
+}
+
+.detail-info {
+  max-width: 50%;
+  pointer-events: all;
+}
+
+.detail-title {
+  font-size: 72px;
+  font-weight: 700;
+  color: #fff;
+  margin: 0 0 20px 0;
+  line-height: 1.1;
+  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
+}
+
+.detail-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+  font-size: 20px;
+  color: #fff;
+  font-weight: 500;
+}
+
+.detail-year,
+.detail-duration,
+.detail-season,
+.detail-genre,
+.detail-rating {
+  color: #fff;
+}
+
+.detail-separator {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.detail-description {
+  font-size: 18px;
+  line-height: 1.6;
+  color: #fff;
+  margin: 0 0 16px 0;
+  max-height: 5.4em; /* 3 lines */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+  transition: max-height 0.3s ease;
+}
+
+.detail-description.expanded {
+  max-height: none;
+  -webkit-line-clamp: unset;
+  line-clamp: unset;
+}
+
+.detail-read-more {
+  display: inline-block;
+  padding: 8px 24px;
+  background: transparent;
+  border: 2px solid #fff;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-bottom: 24px;
+}
+
+.detail-read-more:hover {
+  background: #fff;
+  color: #000;
+}
+
+.detail-languages {
+  font-size: 16px;
+  color: #fff;
+  margin-bottom: 24px;
+}
+
+.detail-languages-label {
+  font-weight: 600;
+}
+
+.detail-languages-list {
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* Progress Indicator */
+.detail-progress {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.detail-progress-episode {
+  font-size: 18px;
+  font-weight: 600;
+  color: #fff;
+  min-width: 60px;
+}
+
+.detail-progress-bar-container {
+  flex: 1;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 2px;
+  overflow: hidden;
+  max-width: 400px;
+}
+
+.detail-progress-bar {
+  height: 100%;
+  background: #d4f500;
+  border-radius: 2px;
+  transition: width 0.3s ease;
+}
+
+.detail-progress-time {
+  font-size: 16px;
+  color: #fff;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* Action Buttons */
+.detail-actions {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.detail-action-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border: 2px solid rgba(255, 255, 255, 0.5);
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(10px);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  padding: 0;
+}
+
+.detail-action-btn svg {
+  width: 24px;
+  height: 24px;
+  color: #fff;
+}
+
+.detail-action-btn:hover,
+.detail-action-btn.focused {
+  border-color: #fff;
+  background: rgba(255, 255, 255, 0.15);
+  transform: scale(1.1);
+}
+
+/* Play Button - Special styling */
+.detail-play-btn {
+  background: #d4f500;
+  border-color: #d4f500;
+  width: auto;
+  padding: 0 24px;
+  gap: 12px;
+}
+
+.detail-play-btn svg {
+  color: #000;
+}
+
+.detail-play-text {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #000;
+}
+
+.detail-play-btn:hover,
+.detail-play-btn.focused {
+  background: #e5ff33;
+  border-color: #e5ff33;
+  transform: scale(1.05);
+}
+
+.detail-play-btn:hover svg,
+.detail-play-btn.focused svg {
+  color: #000;
+}
+
+.detail-play-btn:hover .detail-play-text,
+.detail-play-btn.focused .detail-play-text {
+  color: #000;
+}
+
+/* Replay Button - Special styling with 10s text */
+.detail-replay-btn {
+  position: relative;
+}
+
+.detail-replay-text {
+  position: absolute;
+  font-size: 12px;
+  font-weight: 700;
+  color: #fff;
+  bottom: 8px;
+  right: 8px;
+}
+
+.detail-replay-btn:hover .detail-replay-text,
+.detail-replay-btn.focused .detail-replay-text {
+  color: #fff;
+}
+
+/* Episodes Button - Yellow highlight */
+.detail-episodes-btn {
+  width: auto;
+  padding: 0 24px;
+  gap: 12px;
+  background: #d4f500;
+  border-color: #d4f500;
+}
+
+.detail-episodes-btn svg,
+.detail-episodes-btn .detail-episodes-text {
+  color: #000;
+}
+
+.detail-episodes-text {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.detail-episodes-btn:hover,
+.detail-episodes-btn.focused {
+  background: #e5ff33;
+  border-color: #e5ff33;
+  transform: scale(1.05);
+}
+
+/* Trailer and Add buttons */
+.detail-trailer-btn,
+.detail-add-btn {
+  background: rgba(0, 0, 0, 0.7);
+}
+
+/* More Like This Section */
+.detail-morelike {
+  padding: 60px 80px 100px 80px;
+  background: #000;
+}
+
+.detail-morelike-title {
+  font-size: 32px;
+  font-weight: 700;
+  color: #fff;
+  margin: 0 0 40px 0;
+}
+
+.detail-morelike-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 24px;
+}
+
+/* Loading State */
+.detail-screen-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100vw;
+  height: 100vh;
+  background: #000;
+  color: #fff;
+}
+
+.loading-spinner {
+  width: 60px;
+  height: 60px;
+  border: 4px solid rgba(255, 255, 255, 0.1);
+  border-top-color: #d4f500;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 20px;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.detail-screen-loading p {
+  font-size: 20px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* Error State */
+.detail-screen-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100vw;
+  height: 100vh;
+  background: #000;
+  color: #fff;
+  text-align: center;
+}
+
+.detail-screen-error p {
+  font-size: 24px;
+  margin-bottom: 30px;
+}
+
+.detail-screen-error button {
+  padding: 12px 32px;
+  background: #d4f500;
+  color: #000;
+  border: none;
+  border-radius: 4px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.detail-screen-error button:hover {
+  background: #e5ff33;
+  transform: scale(1.05);
+}
+
+/* Responsive Adjustments for smaller screens */
+@media (max-width: 1600px) {
+  .detail-title {
+    font-size: 60px;
+  }
+
+  .detail-info {
+    max-width: 55%;
+  }
+}
+
+@media (max-width: 1366px) {
+  .detail-logo {
+    top: 30px;
+    right: 50px;
+    height: 36px;
+  }
+
+  .detail-info-container {
+    padding: 0 60px 60px 60px;
+  }
+
+  .detail-title {
+    font-size: 52px;
+  }
+
+  .detail-meta {
+    font-size: 18px;
+  }
+
+  .detail-description {
+    font-size: 16px;
+  }
+
+  .detail-action-btn {
+    width: 56px;
+    height: 56px;
+  }
+
+  .detail-action-btn svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .detail-morelike {
+    padding: 50px 60px 80px 60px;
+  }
+
+  .detail-morelike-title {
+    font-size: 28px;
+  }
+}
+
+@media (max-width: 1280px) {
+  .detail-info {
+    max-width: 60%;
+  }
+
+  .detail-title {
+    font-size: 48px;
+  }
+
+  .detail-morelike-grid {
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 20px;
+  }
+}
+
+

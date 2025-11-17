@@ -1,0 +1,53 @@
+/* Content Rail Styles */
+
+.content-rail {
+  margin-bottom: 3vh;
+  flex-shrink: 0;
+  scroll-margin-top: 2vh;
+}
+
+.content-rail-header {
+  margin-bottom: 1.5vh;
+  padding: 0 3vw;
+}
+
+.content-rail-title {
+  font-size: 1.8vw;
+  font-weight: 600;
+  margin: 0;
+  color: #ffffff;
+  transition: color 0.2s ease;
+}
+
+.content-rail-scroll {
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE/Edge */
+}
+
+.content-rail-scroll::-webkit-scrollbar {
+  display: none; /* Chrome/Safari */
+}
+
+.content-rail-items {
+  display: flex;
+  gap: 1.2vw;
+  padding: 0 3vw 1vh 3vw;
+}
+
+/* Top 10 Rail - Tighter spacing */
+.content-rail-top10 .content-rail-items {
+  gap: 0.8vw;
+}
+
+/* Horizontal Rail - More spacing for wider cards */
+.content-rail-horizontal .content-rail-items {
+  gap: 1vw;
+}
+
+/* Vertical Rail - Standard spacing */
+.content-rail-vertical .content-rail-items {
+  gap: 0.8vw;
+}
+

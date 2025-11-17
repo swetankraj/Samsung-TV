@@ -1,0 +1,414 @@
+/* Virtual Keyboard Styles - Dark Theme */
+
+.virtual-keyboard-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  flex: 0 0 auto;
+}
+
+.virtual-keyboard {
+  background-color: rgb(30, 34, 39);
+  padding: 1.5rem;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.keyboard-row {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+}
+
+/* Base Key Styles */
+.key {
+  min-width: 55px;
+  height: 65px; /* Increased from 55px */
+  background-color: rgb(43, 49, 56); /* changed default key color */
+  color: #ffffff;
+  border: 2px solid transparent;
+  border-radius: 7px;
+  font-size: 1.2rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: Arial, sans-serif;
+  text-transform: none; /* Override the previous lowercase setting */
+  position: relative;
+}
+
+.key-uppercase {
+  text-transform: uppercase !important;
+}
+
+/* Top rows (row 1 and 2) use slightly lighter/darker tone */
+.keyboard-row:nth-child(-n+1) .key {
+  background-color: rgb(54, 60, 68); /* top rows color */
+}
+
+/* Specific special-key variants (shift, character switcher, backspace) */
+.key-shift,
+.key-mode-toggle,
+.key-backspace {
+  background-color: rgb(54, 60, 68); /* same accent color for these special keys */
+}
+
+.key:hover {
+  background-color: #4a4a4a;
+}
+
+/* Focused Key - Selected (changed to high-contrast yellow) */
+.key-focused {
+  background-color: rgb(223, 235, 80) !important;
+  border-color: rgb(200, 215, 60) !important;
+  color: #071014 !important; /* dark text for contrast on yellow */
+  transform: scale(1.03);
+  box-shadow: 0 0 14px rgba(223, 235, 80, 0.35), 0 2px 6px rgba(0, 0, 0, 0.18);
+  outline: none;
+}
+
+/* Make sure both characters in dual keys are visible on focused keys */
+.key-focused .key-secondary,
+.key-focused .key-primary {
+  color: #071014 !important;
+  text-shadow: none !important;
+}
+
+/* Dual Character Keys */
+.key-dual {
+  position: relative;
+  height: 82px;
+  min-width: 55px;
+  padding: 0;
+}
+
+.key-dual-content {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 10px;
+}
+
+.key-secondary {
+  align-self: flex-end; /* top-right */
+  font-size: 1.1rem;
+  color: rgba(255, 255, 255, 0.5); /* always dimmed */
+  transition: all 0.3s ease;
+}
+
+.key-primary {
+  align-self: flex-start; /* bottom-left */
+  font-size: 1.7rem;
+  color: #cfcfcf; /* changed from #ffffff */
+  transition: all 0.3s ease;
+}
+
+/* Animation when shift is active - NO position swap, keep same layout */
+.key-active .key-dual-content {
+  flex-direction: column; /* same as default, no reverse */
+}
+
+/* Shift active state - maintain color hierarchy */
+.key-active .key-dual-content .key-secondary {
+  color: rgba(255, 255, 255, 0.5); /* keep dimmed */
+  align-self: flex-end;
+}
+
+.key-active .key-dual-content .key-primary {
+  color: #cfcfcf; /* changed from #ffffff */
+  align-self: flex-start;
+}
+
+/* Special Keys */
+.key-special {
+  background-color: #2a3a4a;
+  font-size: 0.9rem;
+  min-width: 65px;
+}
+
+/* Space Bar */
+.key-space {
+  min-width: 240px;
+  flex: 1.5;
+  color: #cfcfcf;
+}
+
+.key-space svg {
+  width: 48px;
+  height: 24px;
+}
+
+/* Enter Key */
+.key[type="enter"] {
+  min-width: 220px; /* increased from previous size */
+  flex: 1.2;
+  background-color: rgb(65, 71, 91); /* updated */
+  color: #ffffff; /* better contrast on dark bg */
+}
+
+.key[type="enter"]:hover {
+  background-color: rgb(65, 71, 91); /* match base color */
+}
+
+.key[type="enter"] svg {
+  width: 32px;
+  height: 32px;
+}
+
+@media (min-width: 1920px) {
+  .key[type="enter"] {
+    min-width: 260px;
+  }
+  .key-space {
+    min-width: 300px;
+  }
+
+  .keyboard-actions {
+    gap: 40px;
+    margin-top: 2.5rem;
+  }
+
+  .key-dual {
+    height: 88px;
+  }
+
+  .key-dual-content {
+    padding: 12px;
+  }
+
+  .key-secondary {
+    font-size: 1.3rem;
+  }
+
+  .key-primary {
+    font-size: 2rem; /* increased from 1.7rem */
+  }
+}
+
+@media (max-width: 1280px) {
+  .key {
+    min-width: 45px;
+    height: 55px; /* Increased from 45px */
+    font-size: 1rem;
+  }
+
+  .key-dual {
+    height: 66px;
+  }
+
+  .key-dual-content {
+    padding: 8px;
+  }
+
+  .key-secondary {
+    font-size: 1rem;
+  }
+
+  .key-primary {
+    font-size: 1.5rem; /* increased from 1.3rem */
+  }
+
+  .action-btn {
+    min-width: 447px;
+    height: 120px;
+    padding: 12px 40px;
+    font-size: 1.1rem;
+  }
+
+  .key[type="enter"] {
+    min-width: 140px;
+  }
+
+  .key-space {
+    min-width: 200px;
+  }
+
+  .key-mode-toggle {
+    font-size: 1.1rem;
+  }
+
+  .keyboard-actions {
+    gap: 20px;
+    margin-top: 1.5rem;
+  }
+}
+
+/* Last key in bottom row (underscore) - Blue-gray tint */
+.key-last {
+  background-color: #4a6080;
+}
+
+/* Active State (Shift/Mode Toggle) */
+.key-active {
+  color: #071014 !important;
+}
+
+/* Update shift key styles */
+.key-shift {
+  font-size: 1.4rem;
+  transition: all 0.2s ease;
+  color: #ffffff;
+}
+
+.key-shift svg {
+  width: 32px;
+  height: 32px;
+  stroke: #ffffff;
+  fill: none;
+}
+
+.key-shift.key-active svg,
+.key-shift.key-capslock svg {
+  fill: #ffffff;
+  stroke: #ffffff;
+}
+
+.capslock-icon {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.capslock-line {
+  width: 24px;
+  height: 3px;
+  background-color: #ffffff;
+  border-radius: 1.5px;
+}
+
+/* Override color only when focused */
+.key-focused.key-shift {
+  color: #071014 !important;
+}
+
+.key-focused.key-shift svg {
+  stroke: #071014;
+  fill: none;
+}
+
+.key-focused.key-shift.key-active svg,
+.key-focused.key-shift.key-capslock svg {
+  fill: #071014;
+  stroke: #071014;
+}
+
+.key-focused .capslock-line {
+  background-color: #071014;
+}
+
+/* Caps lock gets same yellow as focused state - no transparency */
+.key-shift.key-capslock {
+  background-color: rgb(223, 235, 80) !important; /* full yellow, same as focus */
+  border: 2px solid rgb(200, 215, 60) !important;
+}
+
+.key-shift.key-capslock svg {
+  fill: #071014; /* dark fill to match focused state */
+  stroke: #071014; /* dark stroke to match focused state */
+}
+
+.key-capslock .capslock-line {
+  background-color: #071014; /* dark underline to match focused state */
+}
+
+/* Bottom row keys */
+.keyboard-row:last-child .key:not(.key-space):not([type="enter"]) {
+  font-size: 1.5rem;
+  min-width: 45px;
+}
+
+/* Arrow keys (small chevrons on bottom row) */
+.key-arrow {
+  font-size: 1rem !important;    /* smaller than other bottom-row labels */
+  padding: 8px 10px !important;  /* tighter padding */
+  min-width: 40px !important;
+  height: auto;
+}
+
+/* Dual Character Keys Animation */
+.key-dual-content {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 10px;
+}
+
+.key-secondary {
+  align-self: flex-end; /* top-right */
+  font-size: 1.1rem;
+  color: rgba(255, 255, 255, 0.5); /* always dimmed */
+  transition: all 0.3s ease;
+}
+
+.key-primary {
+  align-self: flex-start; /* bottom-left */
+  font-size: 1.7rem; /* increased from 1.5rem */
+  color: #cfcfcf; /* changed from #ffffff */
+  transition: all 0.3s ease;
+}
+
+/* Animation when shift is active - NO position swap, keep same layout */
+.key-active .key-dual-content {
+  flex-direction: column; /* same as default, no reverse */
+}
+
+/* Shift active state - maintain color hierarchy */
+.key-active .key-dual-content .key-secondary {
+  color: rgba(255, 255, 255, 0.5); /* keep dimmed */
+  align-self: flex-end;
+}
+
+.key-active .key-dual-content .key-primary {
+  color: #cfcfcf; /* changed from #ffffff */
+  align-self: flex-start;
+}
+
+/* Update focused states to maintain visibility */
+.key-focused.key-active .key-secondary,
+.key-focused.key-active .key-primary {
+  color: #071014 !important;
+}
+
+/* Action Buttons */
+.keyboard-actions {
+  display: flex;
+  gap: 30px; /* increased gap between buttons */
+  margin-top: 2rem; /* increased spacing from keyboard */
+}
+
+.action-btn {
+  min-width: 180px;
+  padding: 14px 45px;
+  font-size: 1.2rem;
+  font-weight: 600;
+  background-color: #082125;
+  color: #9d9d9d;
+  border: 2px solid #9d9d9d;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-transform: uppercase;
+  font-family: Arial, sans-serif;
+}
+
+.action-btn:hover {
+  background-color: #082125;
+}
+
+.action-btn-focused {
+  background-color: #082125 !important;
+  color: #ffffff !important;
+  border-color: #ffffff !important;
+  box-shadow: none;
+}

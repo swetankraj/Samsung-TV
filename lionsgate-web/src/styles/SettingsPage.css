@@ -1,0 +1,233 @@
+/* Settings Page Specific Styles */
+
+.settings-layout {
+  display: flex;
+  gap: 4vw;
+  align-items: flex-start;
+}
+
+.settings-content-wrapper {
+  flex: 1;
+  padding: 2vh 3vw;
+  /* background-color: rgba(255, 255, 255, 0.03); */
+  border-radius: 8px;
+  min-height: 60vh;
+}
+
+.settings-content {
+  margin-bottom: 10vh;
+  
+}
+
+.profile-title {
+  margin-bottom: 4vh;
+  text-align: center;
+}
+
+.profile-item {
+  margin-bottom: 2vh;
+  border: 1px solid #fff;
+  padding: 1.5vh 1.5vw;
+}
+
+.subscription-container{
+  display: flex;
+  padding: 5vh 3vw;
+  border: 2px solid #D2FF00;
+  justify-content: space-between;
+  transition: all 0.2s ease;
+}
+
+.subscription-focused {
+  border-color: #ffffff;
+  box-shadow: 0 0 20px rgba(210, 255, 0, 0.4);
+  transform: scale(1.02);
+}
+
+.sub-details {
+ display: flex;
+ align-items: center;
+}
+
+.sub-buttons {
+  display: flex;
+  gap: 1vw;
+  margin-top: 4vh;
+}
+
+.sub-button{
+  border: 2px solid #89898B;
+  padding: 1.5vh 3vw;
+  color: rgba(209, 211, 212, 0.60);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.sub-button-focused {
+  border-color: #D2FF00;
+  background-color: rgba(210, 255, 0, 0.1);
+  color: #ffffff;
+  transform: scale(1.05);
+  box-shadow: 0 0 15px rgba(210, 255, 0, 0.3);
+}
+
+.sub-button-focused h2 {
+  color: #ffffff;
+}
+
+.settings-content p {
+  font-size: clamp(16px, 1.6vw, 22px);
+  color: rgba(255, 255, 255, 0.9);
+  line-height: 1.6;
+  margin: 0;
+}
+
+.parental-item {
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.parental-item-focused {
+  background-color: #D2FF00 !important;
+  border-color: #D2FF00 !important;
+  transform: scale(1.02);
+  box-shadow: 0 0 15px rgba(210, 255, 0, 0.3);
+}
+
+.parental-item-focused h1,
+.parental-item-focused p {
+  color: #000000 !important;
+}
+
+.account-status {
+ max-width: 30vw;
+ text-align: center;
+}
+
+.account-status-container {
+  display: flex;
+  justify-content: center;
+}
+
+.device-item {
+  display: flex;
+  align-items: center;
+  gap: 2vw;
+}
+
+.device-icon {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 50px;
+}
+
+.device-icon img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  filter: brightness(0) invert(1); /* Make white */
+}
+
+.device-info {
+  flex: 1;
+}
+
+.device-info h1 {
+  margin: 0 0 0.5vh 0;
+}
+
+.device-info p {
+  margin: 0;
+}
+
+.device-delete {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  opacity: 0.7;
+  transition: opacity 0.2s ease;
+}
+
+.device-delete img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  filter: brightness(0) saturate(100%) invert(35%) sepia(96%) saturate(4764%) hue-rotate(343deg) brightness(102%) contrast(107%); /* Red color */
+}
+
+.parental-item-focused .device-icon img,
+.parental-item-focused .device-delete img {
+  filter: brightness(0) saturate(100%) invert(0%); /* Black when focused */
+}
+
+.parental-item-focused .device-delete {
+  opacity: 1;
+}
+
+.version-info {
+  margin-top: 6vh;
+  padding: 3vh 2vw;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.version-title {
+  font-size: clamp(20px, 2vw, 28px);
+  font-weight: 600;
+  color: #ffffff;
+  margin: 0 0 2vh 0;
+  text-align: center;
+}
+
+.version-details {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5vh;
+}
+
+.version-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1vh 1.5vw;
+  background-color: rgba(255, 255, 255, 0.05);
+  border-radius: 4px;
+}
+
+.version-label {
+  font-size: clamp(14px, 1.4vw, 20px);
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.version-value {
+  font-size: clamp(14px, 1.4vw, 20px);
+  font-weight: 500;
+  color: #D2FF00;
+}
+
+.version-info-simple {
+  margin-top: 4vh;
+  text-align: center;
+}
+
+.version-info-simple p {
+  font-size: clamp(16px, 1.6vw, 22px);
+  color: #ffffff;
+  margin: 1vh 0;
+  line-height: 1.6;
+}
+
+.version-info-simple strong {
+  font-weight: 800;
+}

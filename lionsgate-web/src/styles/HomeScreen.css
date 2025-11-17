@@ -1,0 +1,153 @@
+/* Home Screen Styles */
+
+.home-screen {
+  width: 100vw;
+  height: 100vh;
+  background-color: #000000;
+  color: #ffffff;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Remove focus outline - using focus for functionality not visual */
+.home-screen:focus {
+  outline: none;
+}
+
+/* Loading State - Clean and minimal */
+.home-screen.loading,
+.home-screen.error {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3vh;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.98) 0%, #000000 100%);
+}
+
+.home-screen.loading .loading-spinner {
+  width: 80px;
+  height: 80px;
+  border: 5px solid rgba(220, 236, 24, 0.2);
+  border-top-color: #dcec18;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+.home-screen.loading p {
+  font-size: 1.8vw;
+  color: rgba(255, 255, 255, 0.8);
+  font-weight: 400;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Error State - Netflix-style */
+.home-screen.error {
+  gap: 4vh;
+}
+
+.home-screen.error .error-message {
+  font-size: 2.4vw;
+  font-weight: 600;
+  color: #ffffff;
+  text-align: center;
+  margin: 0;
+}
+
+.home-screen.error .error-hint {
+  font-size: 1.6vw;
+  color: rgba(255, 255, 255, 0.7);
+  text-align: center;
+  margin: 0;
+  display: none; /* Hide for cleaner look */
+}
+
+.home-screen.error .error-list {
+  display: none; /* Hide checklist for cleaner UI */
+}
+
+.home-screen.error button {
+  padding: 1.8vh 4vw;
+  font-size: 1.5vw;
+  font-weight: 600;
+  background: #dcec18;
+  color: #082125;
+  border: none;
+  border-radius: 0.4vw;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  min-width: 15vw;
+  text-transform: uppercase;
+  letter-spacing: 0.03vw;
+}
+
+.home-screen.error button:hover {
+  background: #c4d316;
+  transform: scale(1.05);
+}
+
+.home-screen.error .error-retry {
+  margin-bottom: 1.5vh;
+}
+
+.home-screen.error .error-logout {
+  background: transparent;
+  color: rgba(255, 255, 255, 0.8);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+.home-screen.error .error-logout:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.6);
+}
+
+/* Logo - positioned over hero */
+.home-logo {
+  position: absolute;
+  top: 3vh;
+  right: 4vw;
+  height: 6vh;
+  width: auto;
+  z-index: 25;
+  filter: drop-shadow(0.15vw 0.15vw 0.6vw rgba(0, 0, 0, 0.5));
+}
+
+/* Main Content Area - Full Width */
+.home-content {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  scroll-behavior: smooth;
+}
+
+.home-content::-webkit-scrollbar {
+  display: none;
+}
+
+/* Content Rails Container - Overlaps hero */
+.home-rails {
+  flex: 1;
+  padding-bottom: 3vh;
+  padding-left: 5vw;
+  margin-top: -20vh;
+  position: relative;
+  z-index: 10;
+  background: linear-gradient(to bottom, 
+    transparent 0%,
+    rgba(0, 0, 0, 0.5) 5%,
+    rgba(0, 0, 0, 0.95) 15%,
+    #000000 25%
+  );
+  padding-top: 2vh;
+}
+

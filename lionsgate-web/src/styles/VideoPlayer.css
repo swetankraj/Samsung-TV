@@ -1,0 +1,103 @@
+/* Video Player Styles - Bitmovin */
+
+.video-player-page {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: #000;
+  z-index: 10000;
+}
+
+.bitmovin-player-container {
+  width: 100%;
+  height: 100%;
+}
+
+.bitmovin-player-container video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.video-info {
+  position: absolute;
+  top: 3vh;
+  left: 3vw;
+  color: white;
+  z-index: 10001;
+  background: rgba(0, 0, 0, 0.6);
+  padding: 2vh 3vw;
+  border-radius: 8px;
+  backdrop-filter: blur(10px);
+}
+
+.video-info h3 {
+  font-size: 24px;
+  margin: 0 0 0.5vh 0;
+}
+
+.video-info p {
+  font-size: 14px;
+  margin: 0;
+  opacity: 0.8;
+}
+
+.video-player-loading,
+.video-player-error {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(8, 33, 37, 0.95);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  gap: 3vh;
+  z-index: 10001;
+  backdrop-filter: blur(10px);
+}
+
+.video-player-loading .loading-spinner {
+  width: 60px;
+  height: 60px;
+  border: 4px solid rgba(255, 255, 255, 0.2);
+  border-top-color: #dcec18;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.video-player-error h2 {
+  font-size: 32px;
+  margin: 0 0 2vh 0;
+}
+
+.video-player-error p {
+  font-size: 18px;
+  margin: 0 0 3vh 0;
+  opacity: 0.8;
+}
+
+.video-player-error button {
+  padding: 1.5vh 3vw;
+  font-size: 16px;
+  font-weight: 600;
+  background: #dcec18;
+  color: #082125;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.video-player-error button:hover {
+  background: #c4d316;
+}
+

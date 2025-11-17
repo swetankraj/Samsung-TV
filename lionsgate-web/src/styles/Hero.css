@@ -1,0 +1,198 @@
+/* Hero Carousel Styles - Big Hero Section */
+
+.hero-container {
+  position: relative;
+  width: 100%;
+  height: 100vh !important;
+  min-height: 100vh !important;
+  max-height: 100vh !important;
+  margin-bottom: 0;
+  overflow: hidden;
+  background: #000;
+  display: block;
+  z-index: 1;
+}
+
+/* Dot Indicators */
+.hero-dot-indicators {
+  position: absolute;
+  bottom: 22vh;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+  display: flex;
+  gap: 0.6vw;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  background: transparent;
+  border-radius: 50px;
+  transition: all 0.3s ease;
+}
+
+.hero-indicators-focused {
+  background: transparent;
+  box-shadow: none;
+  border: none;
+}
+
+.hero-dot {
+  width: 2vw;
+  height: 0.4vh;
+  border-radius: 0.2vw;
+  background: rgba(255, 255, 255, 0.3);
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  padding: 0;
+}
+
+.hero-dot:hover {
+  background: rgba(255, 255, 255, 0.6);
+  transform: scale(1.05);
+}
+
+.hero-dot-active {
+  background: #dcec18;
+  width: 2vw;
+  height: 0.4vh;
+  border-radius: 0.2vw;
+}
+
+@keyframes dotExpand {
+  from {
+    opacity: 0.5;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.hero-dot-focused {
+  background: #dcec18 !important;
+  transform: scale(1.2);
+  box-shadow: 0 0 1vw rgba(220, 236, 24, 0.9);
+}
+
+.hero-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100% !important;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.hero-image {
+  width: 100%;
+  height: 100% !important;
+  object-fit: fill;
+  object-position: center;
+  display: block;
+  animation: heroFadeIn 0.6s ease-in-out;
+}
+
+@keyframes heroFadeIn {
+  from {
+    opacity: 0.7;
+    transform: scale(1.02);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes heroZoom {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+.hero-gradient {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 70%;
+  background: linear-gradient(to top, 
+    rgba(8, 33, 37, 0.2) 0%, 
+    rgba(8, 33, 37, 0.4) 10%,
+    rgba(8, 33, 37, 0.6) 25%,
+    rgba(8, 33, 37, 0.3) 50%, 
+    transparent 100%);
+  z-index: 2;
+}
+
+/* Action Buttons Overlay */
+.hero-action-buttons {
+  position: absolute;
+  bottom: 40vh;
+  left: 8vw;
+  z-index: 15;
+  display: flex;
+  gap: 2vw;
+  align-items: center;
+}
+
+/* Hero Action Buttons */
+.hero-action-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.4vw;
+  height: 5vh;
+  min-height: 5vh;
+  padding: 0;
+}
+
+/* Icon-only state (not focused) */
+.hero-action-btn .btn-icon-svg {
+  height: 7vh;
+  width: auto;
+  filter: drop-shadow(0 0.3vw 0.6vw rgba(0, 0, 0, 0.5));
+}
+
+.hero-action-btn:hover .btn-icon-svg {
+  transform: scale(1.1);
+  filter: drop-shadow(0 0.3vw 1vw rgba(255, 255, 255, 0.3));
+}
+
+/* Focused state - with text */
+.hero-action-btn-focused {
+  background: #dcec18;
+  color: #082125;
+  padding: 0 2vw;
+  gap: 0.8vw;
+  letter-spacing: 0.02vw;
+  box-shadow: 0 0.3vw 1.2vw rgba(220, 236, 24, 0.5);
+  height: 7vh;
+  min-height: 7vh;
+  width: auto;
+  white-space: nowrap;
+}
+
+.hero-action-btn-focused .btn-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-action-btn-focused svg.btn-icon {
+  width: 2vw;
+  height: auto;
+}
+
+.hero-action-btn-focused .btn-text {
+  text-transform: uppercase;
+  white-space: nowrap;
+  font-size: 1.3vw;
+  font-weight: 600;
+  color: #000;
+  text-align: center;
+  display: inline-block;
+}
