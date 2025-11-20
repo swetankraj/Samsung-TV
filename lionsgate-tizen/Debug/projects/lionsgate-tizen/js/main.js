@@ -40,15 +40,18 @@
         try {
             // Check if Tizen APIs are available
             if (typeof tizen === 'undefined') {
-                console.warn('⚠️ Tizen APIs not available - running in browser mode');
-                return;
+                console.warn('⚠️ Tizen APIs not available - running in browser/simulator mode');
+                console.log('📝 Setting up key handlers anyway for simulator testing...');
+            } else {
+                // Register remote control keys (only works on real TV)
+                registerRemoteKeys();
+                
+                // Get device information
+                getDeviceInfo();
             }
             
-            // Register remote control keys
-            registerRemoteKeys();
-            
-            // Get device information
-            getDeviceInfo();
+            // Setup remote key event handlers (works in simulator too)
+            setupRemoteKeyHandlers();
             
             // Setup application lifecycle handlers
             setupLifecycleHandlers();
@@ -67,7 +70,8 @@
         console.log('🎮 Registering remote control keys...');
         
         if (!window.tizen || !tizen.tvinputdevice) {
-            console.warn('⚠️ TV Input Device API not available');
+            console.warn('⚠️ TV Input Device API not available (Simulator or Browser mode)');
+            console.log('📝 Navigation keys (arrows, enter) will still work via standard keyboard events');
             return;
         }
         
@@ -217,27 +221,190 @@
     });
     
     /**
-     * Handle back button press
+     * Samsung TV Remote Key Codes
      */
-    window.addEventListener('keydown', function(e) {
-        const keyCode = e.keyCode;
+    const RemoteKeys = {
+        // Navigation
+        UP: 38,
+        DOWN: 40,
+        LEFT: 37,
+        RIGHT: 39,
+        ENTER: 13,
         
-        // Samsung TV Back button
-        if (keyCode === 10009) {
-            e.preventDefault();
-            console.log('⬅️ Back button pressed');
-            
-            // Send back button event to iframe
-            sendMessageToIframe({
-                type: 'BACK_BUTTON'
-            });
-            
-            // If iframe doesn't handle it, exit after delay
-            setTimeout(function() {
-                // The iframe should handle navigation or send EXIT_APP message
-            }, 100);
+        // Special
+        BACK: 10009,
+        EXIT: 10182,
+        HOME: 10182,
+        
+        // Media Controls
+        PLAY: 415,
+        PAUSE: 19,
+        STOP: 413,
+        PLAY_PAUSE: 10252,
+        REWIND: 412,
+        FAST_FORWARD: 417,
+        
+        // Color Buttons
+        RED: 403,
+        GREEN: 404,
+        YELLOW: 405,
+        BLUE: 406,
+        
+        // Volume & Channels
+        VOLUME_UP: 447,
+        VOLUME_DOWN: 448,
+        MUTE: 449,
+        CHANNEL_UP: 427,
+        CHANNEL_DOWN: 428,
+        
+        // Number Keys
+        NUM_0: 48,
+        NUM_1: 49,
+        NUM_2: 50,
+        NUM_3: 51,
+        NUM_4: 52,
+        NUM_5: 53,
+        NUM_6: 54,
+        NUM_7: 55,
+        NUM_8: 56,
+        NUM_9: 57,
+        
+        // Additional Keys
+        MENU: 18,
+        INFO: 457,
+        TOOLS: 10135,
+        SOURCE: 10072,
+        GUIDE: 458,
+        CAPTION: 10221,
+        SEARCH: 10225
+    };
+    
+    /**
+     * Get key name from keycode for logging
+     */
+    function getKeyName(keyCode) {
+        for (const [name, code] of Object.entries(RemoteKeys)) {
+            if (code === keyCode) {
+                return name;
+            }
         }
-    });
+        return 'UNKNOWN_' + keyCode;
+    }
+    
+    /**
+     * Setup remote key event handlers
+     * This function is called during Tizen initialization
+     */
+    function setupRemoteKeyHandlers() {
+        console.log('🎮 Setting up remote key event handlers...');
+        
+        /**
+         * Handle all remote control navigation
+         */
+        window.addEventListener('keydown', function(e) {
+            const keyCode = e.keyCode;
+            const keyName = getKeyName(keyCode);
+            
+            console.log('🎮 Remote key pressed:', keyName, '(' + keyCode + ')');
+            
+            // Always prevent default for known TV keys
+            if (Object.values(RemoteKeys).includes(keyCode)) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
+            
+            // Special handling for BACK button
+            if (keyCode === RemoteKeys.BACK) {
+                console.log('⬅️ Back button - sending to iframe');
+                sendMessageToIframe({
+                    type: 'REMOTE_KEY',
+                    keyCode: keyCode,
+                    keyName: 'BACK',
+                    key: e.key
+                });
+                
+                // Also send BACK_BUTTON for backwards compatibility
+                sendMessageToIframe({
+                    type: 'BACK_BUTTON'
+                });
+                return;
+            }
+            
+            // Special handling for EXIT/HOME button
+            if (keyCode === RemoteKeys.EXIT || keyCode === RemoteKeys.HOME) {
+                console.log('🏠 Exit/Home button - sending to iframe');
+                sendMessageToIframe({
+                    type: 'REMOTE_KEY',
+                    keyCode: keyCode,
+                    keyName: keyName,
+                    key: e.key
+                });
+                return;
+            }
+            
+            // Forward all navigation keys to iframe
+            if (keyCode === RemoteKeys.UP || keyCode === RemoteKeys.DOWN || 
+                keyCode === RemoteKeys.LEFT || keyCode === RemoteKeys.RIGHT || 
+                keyCode === RemoteKeys.ENTER) {
+                sendMessageToIframe({
+                    type: 'REMOTE_KEY',
+                    keyCode: keyCode,
+                    keyName: keyName,
+                    key: e.key
+                });
+                return;
+            }
+            
+            // Forward media control keys
+            if (keyCode === RemoteKeys.PLAY || keyCode === RemoteKeys.PAUSE || 
+                keyCode === RemoteKeys.STOP || keyCode === RemoteKeys.PLAY_PAUSE ||
+                keyCode === RemoteKeys.REWIND || keyCode === RemoteKeys.FAST_FORWARD) {
+                sendMessageToIframe({
+                    type: 'REMOTE_KEY',
+                    keyCode: keyCode,
+                    keyName: keyName,
+                    key: e.key
+                });
+                return;
+            }
+            
+            // Forward color buttons
+            if (keyCode === RemoteKeys.RED || keyCode === RemoteKeys.GREEN || 
+                keyCode === RemoteKeys.YELLOW || keyCode === RemoteKeys.BLUE) {
+                sendMessageToIframe({
+                    type: 'REMOTE_KEY',
+                    keyCode: keyCode,
+                    keyName: keyName,
+                    key: e.key
+                });
+                return;
+            }
+            
+            // Forward number keys
+            if (keyCode >= RemoteKeys.NUM_0 && keyCode <= RemoteKeys.NUM_9) {
+                sendMessageToIframe({
+                    type: 'REMOTE_KEY',
+                    keyCode: keyCode,
+                    keyName: keyName,
+                    key: e.key,
+                    number: keyCode - RemoteKeys.NUM_0
+                });
+                return;
+            }
+            
+            // Forward other recognized keys
+            if (Object.values(RemoteKeys).includes(keyCode)) {
+                sendMessageToIframe({
+                    type: 'REMOTE_KEY',
+                    keyCode: keyCode,
+                    keyName: keyName,
+                    key: e.key
+                });
+            }
+        });
+        
+        console.log('✅ Remote key event handlers registered');
+    }
     
     /**
      * Exit the application
