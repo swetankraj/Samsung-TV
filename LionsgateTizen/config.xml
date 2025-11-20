@@ -1,13 +1,59 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<widget xmlns="http://www.w3.org/ns/widgets" xmlns:tizen="http://tizen.org/ns/widgets" id="http://yourdomain/Template01" version="0.2.1" viewmodes="maximized">
-   <name>Empty Template</name>
-   <icon src="icon.png"></icon>
-   <content src="index.html"></content>
-   <feature name="http://tizen.org/feature/screen.size.normal.1080.1920"></feature>
-   <tizen:setting screen-orientation="landscape" context-menu="enable" background-support="disable" encryption="disable" install-location="auto" hwkey-event="enable"></tizen:setting>
-   <tizen:application id="zuUXyrYCoW.LionsgateTizen" package="zuUXyrYCoW" required_version="2.3"></tizen:application>
-   <tizen:privilege name="http://tizen.org/privilege/application.launch"></tizen:privilege>
-   <tizen:metadata key="http://samsung.com/tv/metadata/prelaunch.support" value="true"></tizen:metadata>
-   <tizen:metadata key="http://tizen.org/metadata/app_ui_type/base_screen_resolution" value="extensive"></tizen:metadata>
-   <tizen:profile name="tv"></tizen:profile>
+<widget xmlns="http://www.w3.org/ns/widgets" 
+        xmlns:tizen="http://tizen.org/ns/widgets" 
+        id="http://lionsgateplay.com/tizen" 
+        version="1.0.0" 
+        viewmodes="maximized">
+    
+    <!-- Samsung Developer Account App ID: 3202511042361 -->
+    <tizen:application id="3202511042361.lionsgateplay" 
+                       package="3202511042361" 
+                       required_version="6.0"/>
+    
+    <content src="index.html"/>
+    
+    <!-- Support 1080p resolution -->
+    <feature name="http://tizen.org/feature/screen.size.normal.1080.1920"/>
+    
+    <!-- App Icon -->
+    <icon src="icons/icon.png"/>
+    
+    <!-- App Metadata -->
+    <name>Lionsgate Play TV</name>
+    <description>Stream premium movies and TV shows on Lionsgate Play</description>
+    <author href="http://lionsgateplay.com" email="support@lionsgateplay.com">Lionsgate</author>
+    
+    <!-- Tizen TV Profile -->
+    <tizen:profile name="tv"/>
+    
+    <!-- Required Privileges -->
+    <tizen:privilege name="http://tizen.org/privilege/internet"/>
+    <tizen:privilege name="http://tizen.org/privilege/tv.audio"/>
+    <tizen:privilege name="http://tizen.org/privilege/tv.display"/>
+    <tizen:privilege name="http://tizen.org/privilege/application.launch"/>
+    
+    <!-- App Settings -->
+    <tizen:setting screen-orientation="landscape" 
+                   context-menu="enable" 
+                   background-support="disable" 
+                   encryption="disable" 
+                   install-location="auto"
+                   hwkey-event="enable"/>
+    
+    <!-- Content Security Policy -->
+    <tizen:content-security-policy>
+        default-src 'self' http://localhost:* http://127.0.0.1:* https://lgi-app-prod-api.lionsgateplay.com https://*.lionsgateplay.com https://*.clevertap-prod.com https://*.cloudfront.net https://*.bitmovin.com;
+        script-src 'self' 'unsafe-inline' 'unsafe-eval' http://localhost:* http://127.0.0.1:* https://*.clevertap-prod.com https://*.bitmovin.com;
+        style-src 'self' 'unsafe-inline' http://localhost:* http://127.0.0.1:*;
+        img-src 'self' data: https: http:;
+        media-src 'self' https: http: blob:;
+        connect-src 'self' http://localhost:* http://127.0.0.1:* https://lgi-app-prod-api.lionsgateplay.com https://*.lionsgateplay.com https://*.clevertap-prod.com https://*.cloudfront.net wss:;
+        font-src 'self' data:;
+        frame-src 'self' http://localhost:* http://127.0.0.1:*;
+    </tizen:content-security-policy>
+    
+    <!-- Allow content security policy for iframes -->
+    <tizen:content-security-policy-report-only>
+        default-src *; script-src * 'unsafe-inline' 'unsafe-eval'; style-src * 'unsafe-inline';
+    </tizen:content-security-policy-report-only>
 </widget>
