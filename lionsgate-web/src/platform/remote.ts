@@ -1,9 +1,8 @@
-// LG webOS TV Remote Control Key Codes
-// This file structure is identical across platforms, only values differ
+// Samsung Tizen TV Remote Control Key Codes
 
 export const RemoteKey = {
   // ===================
-  // COMMON KEYS (Same across all platforms)
+  // COMMON KEYS
   // ===================
   
   // Arrow keys
@@ -14,7 +13,7 @@ export const RemoteKey = {
   
   // Action keys
   ENTER: 13,
-  HOME: 10000,
+  HOME: 10182,
   MENU: 18,
   
   // Media keys
@@ -52,24 +51,24 @@ export const RemoteKey = {
   BLUE_BUTTON: 406,
   
   // ===================
-  // PLATFORM-SPECIFIC VALUES (LG webOS)
+  // TIZEN SPECIFIC VALUES
   // ===================
   
-  BACK: 461,        // LG webOS specific value
-  EXIT: 27,         // LG webOS specific value
+  BACK: 10009,
+  EXIT: 10182,
   
   // ===================
-  // OPTIONAL KEYS (Not supported on LG, use 0 as placeholder)
+  // OTHER TIZEN KEYS
   // ===================
   
-  PLAY_PAUSE: 0,         // Not available on LG
-  CHANNEL_LIST: 0,       // Not available on LG
-  PREVIOUS_CHANNEL: 0,   // Not available on LG
-  INFO: 0,               // Not available on LG
-  TOOLS: 0,              // Not available on LG
-  SOURCE: 0,             // Not available on LG
-  GUIDE: 0,              // Not available on LG
-  CAPTION: 0,            // Not available on LG
+  PLAY_PAUSE: 10252,
+  CHANNEL_LIST: 10073,
+  PREVIOUS_CHANNEL: 10190,
+  INFO: 457,
+  TOOLS: 10135,
+  SOURCE: 10072,
+  GUIDE: 458,
+  CAPTION: 10221,
 } as const;
 
 export type RemoteKeyType = typeof RemoteKey[keyof typeof RemoteKey];

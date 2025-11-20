@@ -22,14 +22,39 @@ export const useRemoteControl = (onKeyPress: RemoteKeyHandler, dependencies: any
     [onKeyPress, ...dependencies] // eslint-disable-line react-hooks/exhaustive-deps
   );
 
+  // Handle messages from Tizen Parent Window (Iframe Bridge)
+  const handleBridgeMessage = useCallback((event: MessageEvent) => {
+    if (event.data && event.data.type === 'TIZEN_REMOTE_KEY') {
+      const { keyCode, key } = event.data;
+      
+      if (isKeySupported(keyCode)) {
+        console.log(`[Bridge] Remote key: ${keyCode}`);
+        
+        // Create a mock event since we can't pass the real DOM event across frames
+        const mockEvent = {
+          preventDefault: () => {},
+          stopPropagation: () => {},
+          key: key,
+          keyCode: keyCode,
+          type: 'keydown'
+        } as unknown as KeyboardEvent;
+
+        onKeyPress(keyCode, mockEvent);
+      }
+    }
+  }, [onKeyPress, ...dependencies]); // eslint-disable-line react-hooks/exhaustive-deps
+
   useEffect(() => {
     // Attach event listener to document for global key capture
     document.addEventListener('keydown', handleKeyDown, true);
+    // Listen for bridge events (from Tizen parent)
+    window.addEventListener('message', handleBridgeMessage);
 
     return () => {
       document.removeEventListener('keydown', handleKeyDown, true);
+      window.removeEventListener('message', handleBridgeMessage);
     };
-  }, [handleKeyDown]);
+  }, [handleKeyDown, handleBridgeMessage]);
 };
 
 export { RemoteKey };

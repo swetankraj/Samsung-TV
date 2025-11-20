@@ -29,6 +29,44 @@
         allowfullscreen>
     </iframe>
 
+    <script>
+        window.onload = function() {
+            var iframe = document.getElementById('app-iframe');
+            
+            // 1. Register Tizen Keys (Must be done in the main window)
+            if (window.tizen && tizen.tvinputdevice) {
+                var keysToRegister = [
+                    "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Enter", "Return", 
+                    "Back", "Exit", "MediaPlay", "MediaPause", "MediaStop", 
+                    "MediaFastForward", "MediaRewind", "MediaPlayPause",
+                    "0", "1", "2", "3", "4", "5", "6", "7", "8", "9"
+                ];
+                
+                keysToRegister.forEach(function(keyName) {
+                    try {
+                        tizen.tvinputdevice.registerKey(keyName);
+                    } catch(e) {
+                        console.log("Failed to register key: " + keyName);
+                    }
+                });
+            }
+
+            // 2. Forward Key Events to Iframe
+            document.body.addEventListener('keydown', function(e) {
+                if(iframe && iframe.contentWindow) {
+                    iframe.contentWindow.postMessage({
+                        type: 'TIZEN_REMOTE_KEY',
+                        keyCode: e.keyCode,
+                        key: e.key
+                    }, '*');
+                }
+            });
+
+            // 3. Keep focus on the main body to ensure it receives keys
+            document.body.focus();
+        };
+    </script>
+
     <script src="js/main.js"></script>
 </body>
 </html>
