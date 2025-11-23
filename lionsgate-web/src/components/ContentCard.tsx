@@ -1,6 +1,6 @@
 // Content Card Component - Movie/Show poster card
 
-import { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import type { ContentItem } from '../types/content';
 import '../styles/ContentCard.css';
 
@@ -23,6 +23,16 @@ const ContentCard: React.FC<ContentCardProps> = ({
   const [imageError, setImageError] = useState(false);
   const [retryCount, setRetryCount] = useState(0);
   const MAX_RETRIES = 3; // Maximum number of retry attempts
+  const retryTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+
+  // Cleanup retry timeout on unmount
+  useEffect(() => {
+    return () => {
+      if (retryTimeoutRef.current) {
+        clearTimeout(retryTimeoutRef.current);
+      }
+    };
+  }, []);
 
   const getPosterUrl = (): string => {
     let url = '';
@@ -91,7 +101,7 @@ const ContentCard: React.FC<ContentCardProps> = ({
               
               if (retryCount < MAX_RETRIES) {
                 // Retry after a short delay
-                setTimeout(() => {
+                retryTimeoutRef.current = setTimeout(() => {
                   console.log(`Retrying image load for "${content.title}"...`);
                   setRetryCount(prev => prev + 1);
                   setImageLoaded(false);
