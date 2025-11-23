@@ -252,10 +252,21 @@ const HomeScreen: React.FC = () => {
         break;
 
       case RemoteKey.BACK:
-        // Show exit confirmation or go to previous screen
-        if (confirm('Exit to activation screen?')) {
-          AuthService.logout();
-          navigate('/activation', { replace: true });
+        // Handle App Exit on Tizen
+        // @ts-ignore
+        if (typeof tizen !== 'undefined') {
+          try {
+            // @ts-ignore
+            tizen.application.getCurrentApplication().exit();
+          } catch (error) {
+            console.error('Error exiting Tizen app:', error);
+          }
+        } else {
+          // Fallback for browser testing
+          if (confirm('Exit application?')) {
+            AuthService.logout();
+            navigate('/activation', { replace: true });
+          }
         }
         break;
     }

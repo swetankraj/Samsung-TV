@@ -1,13 +1,27 @@
 // Custom hook for handling TV remote control inputs
 // This file is identical across all platforms
 
-import { useEffect, useCallback } from 'react';
+import { useEffect, useCallback, useRef } from 'react';
 import type { RemoteKeyHandler, RemoteKeyType } from '../platform/remote';
 import { RemoteKey, isKeySupported } from '../platform/remote';
 
 export const useRemoteControl = (onKeyPress: RemoteKeyHandler, dependencies: any[] = [], useCapture: boolean = true) => {
+  // Ref to track the last key press time for throttling
+  const lastKeyTime = useRef(0);
+  const THROTTLE_MS = 150; // 150ms throttle to prevent double-presses
+
   const handleKeyDown = useCallback(
     (event: KeyboardEvent) => {
+      const now = Date.now();
+      // Ignore if key pressed too quickly
+      if (now - lastKeyTime.current < THROTTLE_MS) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        return;
+      }
+      
+      lastKeyTime.current = now;
+
       const keyCode = event.keyCode as RemoteKeyType;
 
       // Only handle known TV remote keys
