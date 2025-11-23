@@ -32,7 +32,7 @@ const Subscriptions: React.FC<SubscriptionsProps> = ({ hasFocus, onRequestFocus:
       const SCROLL_STEP = 150; // Pixels to scroll per key press
       const MAX_SCROLL = 5000; // Approximate max height
 
-      if (keyCode === RemoteKey.BACK) {
+      if (keyCode === RemoteKey.BACK || keyCode === RemoteKey.ESCAPE) {
         setShowTerms(false);
         setShowPrivacy(false);
         return true;

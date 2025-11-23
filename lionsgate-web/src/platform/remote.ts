@@ -13,6 +13,7 @@ export const RemoteKey = {
   
   // Action keys
   ENTER: 13,
+  ESCAPE: 27,
   HOME: 10182,
   MENU: 18,
   
