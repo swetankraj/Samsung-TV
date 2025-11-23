@@ -16,8 +16,6 @@ const ActivationScreen: React.FC = () => {
   const [error, setError] = useState<string | null>(null);
   const [activationUrl, setActivationUrl] = useState('');
   
-  const [focusedButton, setFocusedButton] = useState<'password' | 'otp'>('password');
-  
   const pollingIntervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const pollingAttempts = useRef(0);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -25,14 +23,8 @@ const ActivationScreen: React.FC = () => {
   // Handle remote control navigation
   useRemoteControl((keyCode) => {
     switch (keyCode) {
-      case RemoteKey.ARROW_LEFT:
-        setFocusedButton('password');
-        break;
-      case RemoteKey.ARROW_RIGHT:
-        setFocusedButton('otp');
-        break;
       case RemoteKey.ENTER:
-        handleButtonClick(focusedButton);
+        handleButtonClick();
         break;
       case RemoteKey.BACK:
         navigate('/', { replace: true });
@@ -164,12 +156,8 @@ const ActivationScreen: React.FC = () => {
     initializeActivation();
   };
 
-  const handleButtonClick = (button: 'password' | 'otp') => {
-    if (button === 'password') {
-      navigate('/login/password');
-    } else {
-      navigate('/login/phone'); // Changed from '/login/otp' to '/login/phone'
-    }
+  const handleButtonClick = () => {
+    navigate('/login/phone');
   };
 
   if (loading) {
@@ -260,26 +248,13 @@ const ActivationScreen: React.FC = () => {
         </div>
       </div>
 
-      {/* ROW 3: OR Divider */}
-      <div className="row row-divider">
-        <div className="divider">
-          <span>OR</span>
-        </div>
-      </div>
+
 
       {/* ROW 4: Login Buttons (50% each) */}
       <div className="row row-buttons">
         <button 
-          className={`btn btn-password ${focusedButton === 'password' ? 'focused' : ''}`}
-          onClick={() => handleButtonClick('password')}
-          onFocus={() => setFocusedButton('password')}
-        >
-          LOGIN WITH PASSWORD
-        </button>
-        <button 
-          className={`btn btn-otp ${focusedButton === 'otp' ? 'focused' : ''}`}
-          onClick={() => handleButtonClick('otp')}
-          onFocus={() => setFocusedButton('otp')}
+          className="btn btn-otp focused"
+          onClick={handleButtonClick}
         >
           LOGIN WITH OTP
         </button>

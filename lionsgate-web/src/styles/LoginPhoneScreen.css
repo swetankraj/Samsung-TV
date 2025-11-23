@@ -114,7 +114,7 @@
 
 .phone-number {
   font-size: clamp(18px, 1.8vw, 24px);
-  font-weight: 500;
+  font-weight: 600;
   color: #333333;
   letter-spacing: 0.15em;
   flex: 1;
@@ -140,6 +140,185 @@
   font-size: clamp(14px, 1.4vw, 19px);
   font-weight: 600;
   text-align: center;
+}
+
+/* Country Dropdown and Input Container Styles */
+.country-selector {
+  position: relative;
+  display: inline-block;
+}
+
+.country-prefix {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: transparent;
+  color: #333;
+  padding: 0 10px 0 15px;
+  cursor: pointer;
+  font-size: clamp(18px, 1.8vw, 24px);
+  font-weight: 500;
+  border-right: none;
+  min-width: auto;
+  position: relative;
+  gap: 8px;
+  border: 2px solid transparent;
+  border-radius: 4px 0 0 4px;
+  /* Ensure it fills the parent height */
+  align-self: stretch;
+}
+
+.country-prefix.focused {
+  background-color: #D2FF00;
+  border-color: #D2FF00;
+  color: #000000;
+  /* Ensure background covers rounded corners of parent */
+  border-radius: 4px 0 0 4px;
+}
+
+.country-flag-img {
+  width: 24px;
+  height: 16px;
+  object-fit: cover;
+  border-radius: 2px;
+  box-shadow: 0 0 1px rgba(0,0,0,0.2);
+}
+
+.country-code-text {
+  font-weight: 600;
+  font-size: clamp(18px, 1.8vw, 24px);
+  color: #333;
+  line-height: 1.5;
+  letter-spacing: normal;
+}
+
+.dropdown-arrow {
+  font-size: 0.6em;
+  color: #666;
+  margin-left: 4px;
+}
+
+.country-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background-color: #ffffff; /* White background */
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  max-height: 300px;
+  overflow-y: auto;
+  z-index: 1000;
+  width: 320px; /* Increased width */
+  margin-top: 5px;
+}
+
+.dropdown-header {
+  padding: 12px 15px;
+  color: #666;
+  font-size: 14px;
+  font-weight: 500;
+  border-bottom: 1px solid #f0f0f0;
+  background-color: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.country-option {
+  padding: 12px 15px;
+  cursor: pointer;
+  color: #333;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.country-option:last-child {
+  border-bottom: none;
+}
+
+.country-option:hover, .country-option.highlighted {
+  background-color: #D2FF00;
+  color: #000000;
+}
+
+.country-option.selected {
+  background-color: #f0f0f0;
+}
+
+.option-flag-img {
+  width: 24px;
+  height: 16px;
+  object-fit: cover;
+  border-radius: 2px;
+  box-shadow: 0 0 1px rgba(0,0,0,0.2);
+}
+
+.option-name {
+  flex: 1;
+  font-weight: 400; /* Regular weight */
+  font-size: 16px;
+}
+
+.option-code {
+  color: #666;
+  font-size: 16px;
+  font-weight: 400;
+}
+
+.input-container {
+  display: flex;
+  align-items: stretch;
+  background-color: #ffffff;
+  border-radius: 4px;
+  overflow: visible;
+  height: clamp(50px, 5.5vh, 70px);
+  position: relative;
+  /* Remove padding from container so children can touch edges */
+  padding: 0;
+  border: none;
+  outline: none;
+}
+
+.input-display {
+  flex: 1;
+  padding: 0 10px;
+  display: flex;
+  align-items: center;
+  height: 100%;
+  color: #333;
+  font-size: clamp(18px, 1.8vw, 24px);
+  font-weight: 600;
+  position: relative;
+}
+
+.input-placeholder {
+  color: #999;
+  position: absolute;
+  pointer-events: none;
+  left: 10px;
+}
+
+.input-text {
+  white-space: pre;
+  font-weight: 600;
+  font-size: clamp(18px, 1.8vw, 24px);
+  color: #333;
+  line-height: 1.5;
+  letter-spacing: normal;
+}
+
+.blinking-cursor {
+  animation: blink 1s step-end infinite;
+  color: #333;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
 }
 
 /* Responsive */

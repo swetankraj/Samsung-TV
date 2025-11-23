@@ -406,6 +406,14 @@
   background-color: #082125;
 }
 
+.action-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  border-color: #555;
+  color: #555;
+  background-color: #1a1a1a;
+}
+
 .action-btn-focused {
   background-color: #082125 !important;
   color: #ffffff !important;

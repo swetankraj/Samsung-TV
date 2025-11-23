@@ -11,9 +11,12 @@ interface VirtualKeyboardProps {
   onBack: () => void;
   onNext: () => void;
   isProcessing?: boolean;
+  isNextDisabled?: boolean;
   nextButtonText?: string;
   onArrowLeft?: () => void; // Add arrow callbacks
   onArrowRight?: () => void;
+  isActive?: boolean;
+  onNavigateRight?: () => void;
 }
 
 type FocusArea = 'keyboard' | 'back' | 'next';
@@ -130,9 +133,12 @@ const VirtualKeyboard: React.FC<VirtualKeyboardProps> = ({
   onBack,
   onNext,
   isProcessing = false,
+  isNextDisabled = false,
   nextButtonText = 'NEXT',
   onArrowLeft,
   onArrowRight,
+  isActive = true,
+  onNavigateRight,
 }) => {
   const [focusedArea, setFocusedArea] = useState<FocusArea>('keyboard');
   const [focusedKey, setFocusedKey] = useState({ row: 0, col: 0 }); // Start at first key
@@ -208,6 +214,8 @@ const VirtualKeyboard: React.FC<VirtualKeyboardProps> = ({
   const currentLayout = isSymbolMode ? specialCharacterLayout : keyboardLayout;
 
   useRemoteControl((keyCode) => {
+    if (!isActive) return;
+
     const layout = currentLayout;
 
     if (focusedArea === 'keyboard') {
@@ -238,6 +246,8 @@ const VirtualKeyboard: React.FC<VirtualKeyboardProps> = ({
         case RemoteKey.ARROW_RIGHT:
           if (col < layout[row].length - 1) {
             setFocusedKey({ ...focusedKey, col: col + 1 });
+          } else if (onNavigateRight) {
+            onNavigateRight();
           }
           break;
 
@@ -398,7 +408,7 @@ const VirtualKeyboard: React.FC<VirtualKeyboardProps> = ({
     }
 
     // Focused key
-    if (focusedArea === 'keyboard' && focusedKey.row === rowIndex && focusedKey.col === colIndex) {
+    if (isActive && focusedArea === 'keyboard' && focusedKey.row === rowIndex && focusedKey.col === colIndex) {
       classes.push('key-focused');
     }
 
@@ -472,16 +482,16 @@ const VirtualKeyboard: React.FC<VirtualKeyboardProps> = ({
       {/* Action Buttons */}
       <div className="keyboard-actions">
         <button
-          className={`action-btn ${focusedArea === 'back' ? 'action-btn-focused' : ''}`}
+          className={`action-btn ${isActive && focusedArea === 'back' ? 'action-btn-focused' : ''}`}
           onClick={onBack}
           type="button"
         >
           BACK
         </button>
         <button
-          className={`action-btn ${focusedArea === 'next' ? 'action-btn-focused' : ''}`}
+          className={`action-btn ${isActive && focusedArea === 'next' ? 'action-btn-focused' : ''}`}
           onClick={onNext}
-          disabled={isProcessing}
+          disabled={isProcessing || isNextDisabled}
           type="button"
         >
           {isProcessing ? 'LOADING...' : nextButtonText}
