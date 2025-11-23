@@ -49,6 +49,7 @@ const PageLayout: React.FC<PageLayoutProps> = ({ children }) => {
         case RemoteKey.ENTER:
           if (routes[sidebarIndex]) {
             navigate(routes[sidebarIndex]);
+            setSidebarFocused(false);
           }
           break;
       }
@@ -56,9 +57,11 @@ const PageLayout: React.FC<PageLayoutProps> = ({ children }) => {
       if (keyCode === RemoteKey.ARROW_LEFT) {
         setSidebarFocused(true);
         setSidebarIndex(getActiveIndex());
+        return true;
       }
+      return false;
     }
-  });
+  }, [sidebarFocused, sidebarIndex, location.pathname], sidebarFocused); // Use capture phase when sidebar is focused to intercept all keys
 
   return (
     <div className="page-layout">
@@ -71,6 +74,7 @@ const PageLayout: React.FC<PageLayoutProps> = ({ children }) => {
           setSidebarIndex(index);
           const routes = ['/search', '/home', '/movies', '/series', '/mylist', '/settings'];
           navigate(routes[index]);
+          setSidebarFocused(false);
         }}
         isExpanded={sidebarFocused}
       />

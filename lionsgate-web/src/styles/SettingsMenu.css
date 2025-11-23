@@ -42,6 +42,13 @@
   background-color: #D2FF00;
   color: #000000;
   border-left-color: #000000;
+  transform: scale(1.02);
+}
+
+.selected-menu-item-dimmed {
+  background-color: rgba(210, 255, 0, 0.3);
+  color: #ffffff;
+  border-left-color: #D2FF00;
 }
 
 .selected-menu-item h2 {

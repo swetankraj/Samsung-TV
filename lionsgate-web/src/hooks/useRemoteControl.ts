@@ -5,7 +5,7 @@ import { useEffect, useCallback } from 'react';
 import type { RemoteKeyHandler, RemoteKeyType } from '../platform/remote';
 import { RemoteKey, isKeySupported } from '../platform/remote';
 
-export const useRemoteControl = (onKeyPress: RemoteKeyHandler, dependencies: any[] = []) => {
+export const useRemoteControl = (onKeyPress: RemoteKeyHandler, dependencies: any[] = [], useCapture: boolean = true) => {
   const handleKeyDown = useCallback(
     (event: KeyboardEvent) => {
       const keyCode = event.keyCode as RemoteKeyType;
@@ -18,7 +18,7 @@ export const useRemoteControl = (onKeyPress: RemoteKeyHandler, dependencies: any
         // If handler returns explicit false, do NOT prevent default
         if (handled !== false) {
           event.preventDefault();
-          event.stopPropagation();
+          event.stopImmediatePropagation();
         }
       }
     },
@@ -37,6 +37,7 @@ export const useRemoteControl = (onKeyPress: RemoteKeyHandler, dependencies: any
         const mockEvent = {
           preventDefault: () => {},
           stopPropagation: () => {},
+          stopImmediatePropagation: () => {},
           key: key,
           keyCode: keyCode,
           type: 'keydown'
@@ -49,15 +50,15 @@ export const useRemoteControl = (onKeyPress: RemoteKeyHandler, dependencies: any
 
   useEffect(() => {
     // Attach event listener to document for global key capture
-    document.addEventListener('keydown', handleKeyDown, true);
+    document.addEventListener('keydown', handleKeyDown, useCapture);
     // Listen for bridge events (from Tizen parent)
     window.addEventListener('message', handleBridgeMessage);
 
     return () => {
-      document.removeEventListener('keydown', handleKeyDown, true);
+      document.removeEventListener('keydown', handleKeyDown, useCapture);
       window.removeEventListener('message', handleBridgeMessage);
     };
-  }, [handleKeyDown, handleBridgeMessage]);
+  }, [handleKeyDown, handleBridgeMessage, useCapture]);
 };
 
 export { RemoteKey };

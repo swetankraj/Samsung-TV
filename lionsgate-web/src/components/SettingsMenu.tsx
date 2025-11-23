@@ -51,6 +51,10 @@ const SettingsMenu: React.FC<SettingsMenuProps> = ({
         }
         return true;
 
+      case RemoteKey.ARROW_LEFT:
+        // Allow event to bubble up to PageLayout to open Sidebar
+        return false;
+
       case RemoteKey.ENTER:
         if (onSelect) {
           onSelect(selectedMenuItem);
@@ -59,7 +63,7 @@ const SettingsMenu: React.FC<SettingsMenuProps> = ({
     }
 
     return false;
-  });
+  }, [hasFocus, selectedMenuItem, onSelect, onReleaseFocus], false);
 
   const handleClick = (item: string) => {
     setSelectedMenuItem(item);
@@ -75,7 +79,9 @@ const SettingsMenu: React.FC<SettingsMenuProps> = ({
           <div
             key={item}
             className={`menu-item ${
-              selectedMenuItem === item ? "selected-menu-item" : ""
+              selectedMenuItem === item 
+                ? (hasFocus ? "selected-menu-item" : "selected-menu-item-dimmed") 
+                : ""
             }`}
             onClick={() => handleClick(item)}
           >
