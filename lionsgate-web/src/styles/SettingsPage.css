@@ -86,6 +86,29 @@
 .parental-item {
   cursor: pointer;
   transition: all 0.2s ease;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.checkbox-icon svg {
+  width: 32px;
+  height: 32px;
+}
+
+/* Default (Unfocused, Unchecked) */
+.parental-item .checkbox-icon {
+  color: #ffffff;
+}
+
+/* Unfocused, Checked */
+.parental-item.item-selected .checkbox-icon {
+  color: #D2FF00;
+}
+
+/* Focused (Checked or Unchecked) */
+.parental-item-focused .checkbox-icon {
+  color: #000000 !important;
 }
 
 .parental-item-focused {
