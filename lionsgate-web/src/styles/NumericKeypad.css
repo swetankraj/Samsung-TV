@@ -3,52 +3,61 @@ Numeric Keypad Styles
 .numeric-keypad-wrapper {
   display: flex;
   flex-direction: column;
-  gap: 5vh; /* increased from 4vh for more space */
+  gap: 4vh;
   width: 100%;
 }
 
 .numeric-keypad {
   display: flex;
   flex-direction: column;
-  gap: 1.2vh;
+  gap: 1vh;
+  align-items: center;
+  background-color: rgb(30, 34, 39);
+  padding: 1.5vh 1.5vw;
+  border-radius: 12px;
+  width: fit-content;
+  margin: 0 auto;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
 }
 
 .keypad-row {
   display: flex;
-  gap: 1.2vw;
+  gap: 1vw;
 }
 
 .key {
   width: clamp(80px, 6vw, 110px);
   height: clamp(70px, 6.5vh, 95px);
-  background-color: rgb(43, 49, 56); /* ensure same default as virtual keyboard */
-  color: #cfcfcf; /* changed from #ffffff to match virtual keyboard */
-  border: 1px solid transparent;
+  background-color: rgb(43, 49, 56);
+  color: #cfcfcf;
+  border: 2px solid transparent;
   border-radius: 7px;
   font-size: clamp(28px, 2.5vw, 38px);
   font-weight: 600;
   cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease;
+  transition: all 0.2s ease;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
 .key:hover:not(.key-empty) {
-  background-color: rgb(54, 60, 68); /* match top-row accent */
+  background-color: rgb(54, 60, 68);
 }
 
 .key-focused {
-  background-color: rgb(223, 235, 80) !important; /* yellow */
-  color: #071014 !important; /* dark text for contrast */
+  background-color: rgb(223, 235, 80) !important;
+  color: #071014 !important;
   border-color: rgb(200, 215, 60) !important;
   box-shadow: 0 0 14px rgba(223, 235, 80, 0.35);
+  transform: scale(1.05);
+  z-index: 1;
 }
 
 /* Special Keys */
 .key-backspace,
 .key-special {
-  background-color: rgb(54, 60, 68); /* same accent used for special keys */
+  background-color: rgb(54, 60, 68);
   font-size: clamp(24px, 2.2vw, 32px);
 }
 
@@ -61,7 +70,7 @@ Numeric Keypad Styles
 /* Resend OTP Button */
 .resend-btn {
   width: 100%;
-  padding: clamp(14px, 1.8vh, 22px); /* slightly increased padding */
+  padding: clamp(14px, 1.8vh, 22px);
   font-size: clamp(15px, 1.5vw, 21px);
   font-weight: 600;
   background-color: #082125;
@@ -71,12 +80,15 @@ Numeric Keypad Styles
   cursor: pointer;
   transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
   text-transform: uppercase;
+  margin-top: 1vh;
 }
 
 .resend-btn-focused {
   background-color: #082125;
   color: #ffffff;
   border-color: #ffffff;
+  transform: none;
+  box-shadow: none;
 }
 
 .resend-btn:disabled {
@@ -84,46 +96,5 @@ Numeric Keypad Styles
   cursor: not-allowed;
 }
 
-/* OR Divider */
-.keypad-divider {
-  display: flex;
-  align-items: center;
-  margin: 2.5vh 0; /* increased from 2vh for more breathing room */
-}
 
-.keypad-divider::before,
-.keypad-divider::after {
-  content: '';
-  flex: 1;
-  height: 1px;
-  background: #ffffff;
-}
-
-.keypad-divider span {
-  padding: 0 2vw;
-  font-size: clamp(14px, 1.4vw, 19px);
-  color: #ffffff;
-  font-weight: 600;
-}
-
-/* Login with Password Button */
-.login-password-btn {
-  width: 100%;
-  padding: clamp(14px, 1.8vh, 22px); /* slightly increased padding */
-  font-size: clamp(15px, 1.5vw, 21px);
-  font-weight: 600;
-  background-color: #082125;
-  color: #9D9D9D;
-  border: 2px solid #9D9D9D;
-  border-radius: 5px;
-  cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-  text-transform: uppercase;
-}
-
-.login-password-btn-focused {
-  background-color: #082125;
-  color: #ffffff;
-  border-color: #ffffff;
-}
 

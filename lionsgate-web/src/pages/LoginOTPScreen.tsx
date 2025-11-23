@@ -5,11 +5,14 @@ import { useNavigate, useLocation } from 'react-router-dom';
 import NumericKeypad from '../components/NumericKeypad';
 import { AuthService } from '../services/authService';
 import { shouldSkipAPI, getDevOTP, isDev } from '../config/devMode';
+import { useRemoteControl, RemoteKey } from '../hooks/useRemoteControl';
 import '../styles/LoginOTPScreen.css';
 
 const OTP_LENGTH = 6;
 const RESEND_TIMER = 120; // 2 minutes
 const MAX_RESEND_ATTEMPTS = 5;
+
+type FocusZone = 'keypad' | 'verifyBtn';
 
 const LoginOTPScreen: React.FC = () => {
   const navigate = useNavigate();
@@ -28,7 +31,24 @@ const LoginOTPScreen: React.FC = () => {
   const [resendCount, setResendCount] = useState(0);
   const [timeRemaining, setTimeRemaining] = useState(expiresIn || RESEND_TIMER);
   const [maxAttempts] = useState(MAX_RESEND_ATTEMPTS);
+  const [focusZone, setFocusZone] = useState<FocusZone>('keypad');
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+
+  useRemoteControl((keyCode) => {
+    if (focusZone === 'verifyBtn') {
+      switch (keyCode) {
+        case RemoteKey.ARROW_LEFT:
+          setFocusZone('keypad');
+          break;
+        case RemoteKey.ENTER:
+          handleVerifyOTP(otp.join(''));
+          break;
+        case RemoteKey.BACK:
+          setFocusZone('keypad');
+          break;
+      }
+    }
+  });
 
   useEffect(() => {
     // Redirect if no identifier provided
@@ -193,40 +213,41 @@ const LoginOTPScreen: React.FC = () => {
     }
   };
 
-  const handleLoginWithPassword = () => {
-    navigate('/login/password');
+  const handleNavigateRightFromKeypad = () => {
+    setFocusZone('verifyBtn');
   };
 
   return (
-    <div className="login-screen">
+    <div className="login-otp-screen">
       {/* Header Row */}
-      <div className="login-header-row">
-        <h1 className="login-title">Log In</h1>
-        <img src={'/lionsgate_play.svg'} alt="Lionsgate Play" className="login-logo" />
+      <div className="otp-header-row">
+        <h1 className="otp-title">Login to your account</h1>
+        <img src={'/lionsgate_play.svg'} alt="Lionsgate Play" className="otp-logo" />
       </div>
 
       {/* Instruction Text */}
-      <p className="login-instruction">
+      <p className="otp-subtitle">
         Please enter your LionsgatePlay account details to log in
       </p>
 
       {/* Main Content Row */}
-      <div className="login-main">
+      <div className="otp-main">
         {/* Left Side - Numeric Keypad */}
-        <div className="login-left">
+        <div className="otp-left">
           <NumericKeypad
             onKeyPress={handleOTPKeyPress}
             onBackspace={handleOTPBackspace}
             onResendOTP={handleResendOTP}
-            onLoginWithPassword={handleLoginWithPassword}
             canResend={timeRemaining === 0 && resendCount < maxAttempts}
             resendCount={resendCount}
             maxResendAttempts={maxAttempts}
+            isActive={focusZone === 'keypad'}
+            onNavigateRight={handleNavigateRightFromKeypad}
           />
         </div>
 
         {/* Right Side - OTP Entry */}
-        <div className="login-right">
+        <div className="otp-right">
           <h2 className="otp-entry-title">Enter OTP</h2>
           
           <p className="otp-sent-message">
@@ -248,6 +269,13 @@ const LoginOTPScreen: React.FC = () => {
               ? `You can request new OTP in ${formatTime(timeRemaining)}`
               : 'You can resend OTP now'}
           </p>
+
+          <button 
+            className={`verify-btn ${focusZone === 'verifyBtn' ? 'focused' : ''}`}
+            onClick={() => handleVerifyOTP(otp.join(''))}
+          >
+            VERIFY
+          </button>
 
           {isDev() && (
             <div className="dev-mode-indicator">
