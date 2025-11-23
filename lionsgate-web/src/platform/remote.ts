@@ -73,7 +73,7 @@ export const RemoteKey = {
 
 export type RemoteKeyType = typeof RemoteKey[keyof typeof RemoteKey];
 
-export type RemoteKeyHandler = (keyCode: RemoteKeyType, event: KeyboardEvent) => void;
+export type RemoteKeyHandler = (keyCode: RemoteKeyType, event: KeyboardEvent) => boolean | void;
 
 // Helper to check if a key is supported (non-zero)
 export const isKeySupported = (keyCode: number): boolean => {

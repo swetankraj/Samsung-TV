@@ -9,6 +9,16 @@ interface SubscriptionsProps {
 
 const Subscriptions: React.FC<SubscriptionsProps> = ({ hasFocus, onRequestFocus: _onRequestFocus, onReleaseFocus }) => {
   const [focusedItem, setFocusedItem] = useState<number>(0); // 0: subscription card, 1: privacy policy, 2: terms & conditions
+  const [showTerms, setShowTerms] = useState(false);
+  const [showPrivacy, setShowPrivacy] = useState(false);
+  const [scrollOffset, setScrollOffset] = useState(0);
+  
+  // Reset scroll when opening modals
+  useEffect(() => {
+    if (showTerms || showPrivacy) {
+      setScrollOffset(0);
+    }
+  }, [showTerms, showPrivacy]);
 
   useEffect(() => {
     if (hasFocus) {
@@ -17,6 +27,30 @@ const Subscriptions: React.FC<SubscriptionsProps> = ({ hasFocus, onRequestFocus:
   }, [hasFocus]);
 
   useRemoteControl((keyCode) => {
+    // Handle Modal Scrolling
+    if (showTerms || showPrivacy) {
+      const SCROLL_STEP = 150; // Pixels to scroll per key press
+      const MAX_SCROLL = 5000; // Approximate max height
+
+      if (keyCode === RemoteKey.BACK) {
+        setShowTerms(false);
+        setShowPrivacy(false);
+        return true;
+      }
+      
+      if (keyCode === RemoteKey.ARROW_DOWN) {
+        setScrollOffset(prev => Math.min(prev + SCROLL_STEP, MAX_SCROLL));
+        return true;
+      }
+      
+      if (keyCode === RemoteKey.ARROW_UP) {
+        setScrollOffset(prev => Math.max(0, prev - SCROLL_STEP));
+        return true;
+      }
+      
+      return true; // Block all other keys while modal is open
+    }
+
     if (!hasFocus) return false;
 
     switch (keyCode) {
@@ -50,9 +84,9 @@ const Subscriptions: React.FC<SubscriptionsProps> = ({ hasFocus, onRequestFocus:
 
       case RemoteKey.ENTER:
         if (focusedItem === 1) {
-          console.log('Privacy Policy selected');
+          setShowPrivacy(true);
         } else if (focusedItem === 2) {
-          console.log('Terms & Conditions selected');
+          setShowTerms(true);
         }
         return true;
     }
@@ -84,6 +118,142 @@ const Subscriptions: React.FC<SubscriptionsProps> = ({ hasFocus, onRequestFocus:
           </div>
         </div>
       </div>
+
+      {/* Terms & Conditions Overlay */}
+      {showTerms && (
+        <div style={{
+          position: 'fixed',
+          top: 0,
+          left: 0,
+          width: '100vw',
+          height: '100vh',
+          backgroundColor: '#000',
+          zIndex: 9999,
+          display: 'flex',
+          flexDirection: 'column'
+        }}>
+          <div style={{ 
+            padding: '2vh 3vw', 
+            display: 'flex', 
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            backgroundColor: '#1a1a1a',
+            borderBottom: '1px solid #333',
+            zIndex: 10001
+          }}>
+            <h2 style={{ margin: 0, color: '#fff' }}>Terms & Conditions</h2>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+              <span style={{ color: '#999', fontSize: '14px' }}>Use UP/DOWN to scroll • Press BACK to close</span>
+              <button 
+                onClick={() => setShowTerms(false)}
+                style={{
+                  background: 'transparent',
+                  border: '1px solid #fff',
+                  color: '#fff',
+                  padding: '8px 16px',
+                  borderRadius: '4px',
+                  cursor: 'pointer'
+                }}
+              >
+                Close
+              </button>
+            </div>
+          </div>
+          <div style={{ 
+            flex: 1, 
+            position: 'relative', 
+            overflow: 'hidden', 
+            backgroundColor: '#fff' 
+          }}>
+            <div style={{ 
+              transform: `translateY(-${scrollOffset}px)`,
+              transition: 'transform 0.1s ease-out',
+              width: '100%'
+            }}>
+              <iframe 
+                src="https://lionsgateplay.com/en/termsandconditions" 
+                style={{ 
+                  width: '100%', 
+                  height: '8000px', 
+                  border: 'none',
+                  display: 'block',
+                  pointerEvents: 'none'
+                }} 
+                title="Terms and Conditions"
+                scrolling="no"
+              />
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Privacy Policy Overlay */}
+      {showPrivacy && (
+        <div style={{
+          position: 'fixed',
+          top: 0,
+          left: 0,
+          width: '100vw',
+          height: '100vh',
+          backgroundColor: '#000',
+          zIndex: 9999,
+          display: 'flex',
+          flexDirection: 'column'
+        }}>
+          <div style={{ 
+            padding: '2vh 3vw', 
+            display: 'flex', 
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            backgroundColor: '#1a1a1a',
+            borderBottom: '1px solid #333',
+            zIndex: 10001
+          }}>
+            <h2 style={{ margin: 0, color: '#fff' }}>Privacy Policy</h2>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+              <span style={{ color: '#999', fontSize: '14px' }}>Use UP/DOWN to scroll • Press BACK to close</span>
+              <button 
+                onClick={() => setShowPrivacy(false)}
+                style={{
+                  background: 'transparent',
+                  border: '1px solid #fff',
+                  color: '#fff',
+                  padding: '8px 16px',
+                  borderRadius: '4px',
+                  cursor: 'pointer'
+                }}
+              >
+                Close
+              </button>
+            </div>
+          </div>
+          <div style={{ 
+            flex: 1, 
+            position: 'relative', 
+            overflow: 'hidden', 
+            backgroundColor: '#fff' 
+          }}>
+            <div style={{ 
+              transform: `translateY(-${scrollOffset}px)`,
+              transition: 'transform 0.1s ease-out',
+              width: '100%'
+            }}>
+              <iframe 
+                src="https://lionsgateplay.com/en/privacypolicy" 
+                style={{ 
+                  width: '100%', 
+                  height: '8000px', 
+                  border: 'none',
+                  display: 'block',
+                  pointerEvents: 'none'
+                }} 
+                title="Privacy Policy"
+                scrolling="no"
+              />
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

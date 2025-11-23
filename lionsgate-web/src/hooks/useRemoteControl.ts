@@ -12,11 +12,14 @@ export const useRemoteControl = (onKeyPress: RemoteKeyHandler, dependencies: any
 
       // Only handle known TV remote keys
       if (isKeySupported(keyCode)) {
-        event.preventDefault();
-        event.stopPropagation();
-        
         console.log(`Remote key pressed: ${keyCode} (${event.key})`);
-        onKeyPress(keyCode, event);
+        const handled = onKeyPress(keyCode, event);
+        
+        // If handler returns explicit false, do NOT prevent default
+        if (handled !== false) {
+          event.preventDefault();
+          event.stopPropagation();
+        }
       }
     },
     [onKeyPress, ...dependencies] // eslint-disable-line react-hooks/exhaustive-deps
