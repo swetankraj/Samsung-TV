@@ -2,7 +2,7 @@
 export const API_BASE_URL = 'https://lgi-app-prod-api.lionsgateplay.com';
 export const API_DEV_BASE_URL = 'https://lgi-dev-app-api.lionsgateplay.com';
 export const WEB_APP_URL = 'https://lionsgateplay.com';
-export const AUTH_API_BASE_URL = import.meta.env.VITE_AUTH_API_BASE_URL || 'http://ec2-13-232-105-200.ap-south-1.compute.amazonaws.com:4000';
+export const AUTH_API_BASE_URL = import.meta.env.VITE_AUTH_API_BASE_URL || 'https://api-sms-dev.lionsgateplay.net';
 
 // API Endpoints
 export const API_ENDPOINTS = {
