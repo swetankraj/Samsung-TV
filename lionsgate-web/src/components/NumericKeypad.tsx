@@ -1,6 +1,6 @@
 // Numeric Keypad Component for OTP Entry
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useRemoteControl, RemoteKey } from '../hooks/useRemoteControl';
 import '../styles/NumericKeypad.css';
 
@@ -15,9 +15,12 @@ interface NumericKeypadProps {
   resendButtonText?: string;
   isActive?: boolean;
   onNavigateRight?: () => void;
+  onNavigateDown?: () => void;
+  onBackPress?: () => void; // New prop for Back button action
+  backButtonFocused?: boolean; // New prop to control Back button focus externally
 }
 
-type FocusArea = 'keypad' | 'resend';
+type FocusArea = 'keypad' | 'resend' | 'back'; // Added 'back' area
 
 const NumericKeypad: React.FC<NumericKeypadProps> = ({
   onKeyPress,
@@ -30,9 +33,21 @@ const NumericKeypad: React.FC<NumericKeypadProps> = ({
   resendButtonText = 'RESEND OTP',
   isActive = true,
   onNavigateRight,
+  onNavigateDown,
+  onBackPress,
+  backButtonFocused = false,
 }) => {
   const [focusedArea, setFocusedArea] = useState<FocusArea>('keypad');
   const [focusedKey, setFocusedKey] = useState({ row: 0, col: 0 });
+
+  // Sync external focus state
+  useEffect(() => {
+    if (backButtonFocused) {
+      setFocusedArea('back');
+    } else if (focusedArea === 'back' && !backButtonFocused) {
+      setFocusedArea('keypad'); // Reset if focus removed externally
+    }
+  }, [backButtonFocused]);
 
   const keypadLayout = [
     ['1', '2', '3'],
@@ -64,8 +79,8 @@ const NumericKeypad: React.FC<NumericKeypadProps> = ({
             const newCol = Math.min(col, layout[newRow].filter(k => k).length - 1);
             setFocusedKey({ row: newRow, col: newCol });
           } else {
-            // Move to resend button
-            setFocusedArea('resend');
+            // Move to buttons row - default to Back button (left)
+            setFocusedArea('back');
           }
           break;
 
@@ -106,11 +121,27 @@ const NumericKeypad: React.FC<NumericKeypadProps> = ({
           setFocusedArea('keypad');
           setFocusedKey({ row: layout.length - 1, col: 0 });
           break;
+        case RemoteKey.ARROW_LEFT:
+          setFocusedArea('back');
+          break;
         case RemoteKey.ARROW_RIGHT:
           if (onNavigateRight) onNavigateRight();
           break;
         case RemoteKey.ENTER:
           if (canResend) onResendOTP();
+          break;
+      }
+    } else if (focusedArea === 'back') {
+      switch (keyCode) {
+        case RemoteKey.ARROW_UP:
+          setFocusedArea('keypad');
+          setFocusedKey({ row: layout.length - 1, col: 0 });
+          break;
+        case RemoteKey.ARROW_RIGHT:
+          setFocusedArea('resend');
+          break;
+        case RemoteKey.ENTER:
+          if (onBackPress) onBackPress();
           break;
       }
     }
@@ -160,16 +191,28 @@ const NumericKeypad: React.FC<NumericKeypadProps> = ({
         ))}
       </div>
 
-      {/* Resend OTP Button */}
-      <button
-        className={`resend-btn ${isActive && focusedArea === 'resend' ? 'resend-btn-focused' : ''}`}
-        onClick={onResendOTP}
-        disabled={!canResend}
-        type="button"
-      >
-        {resendButtonText}
-        {resendCount > 0 && maxResendAttempts > 1 && ` (${resendCount}/${maxResendAttempts})`}
-      </button>
+      {/* Action Buttons Row */}
+      <div className="keypad-actions">
+        {/* Back Button */}
+        <button
+          className={`action-btn back-btn ${isActive && focusedArea === 'back' ? 'action-btn-focused' : ''}`}
+          onClick={onBackPress}
+          type="button"
+        >
+          BACK
+        </button>
+
+        {/* Resend OTP Button */}
+        <button
+          className={`action-btn resend-btn ${isActive && focusedArea === 'resend' ? 'action-btn-focused' : ''}`}
+          onClick={onResendOTP}
+          disabled={!canResend}
+          type="button"
+        >
+          {resendButtonText}
+          {resendCount > 0 && maxResendAttempts > 1 && ` (${resendCount}/${maxResendAttempts})`}
+        </button>
+      </div>
     </div>
   );
 };

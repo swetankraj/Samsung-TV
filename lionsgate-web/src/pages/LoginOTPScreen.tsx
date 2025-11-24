@@ -243,6 +243,7 @@ const LoginOTPScreen: React.FC = () => {
             maxResendAttempts={maxAttempts}
             isActive={focusZone === 'keypad'}
             onNavigateRight={handleNavigateRightFromKeypad}
+            onBackPress={handleBack}
           />
         </div>
 
