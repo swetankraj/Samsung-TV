@@ -16,6 +16,7 @@ const Home: React.FC = () => {
   // Handle remote control - forward keys to iframe
   useRemoteControl((keyCode) => {
     // Special handling for back/exit keys
+  // @ts-expect-error Suppress type incompatibility between keyCode and RemoteKey enum values
     if (keyCode === RemoteKey.EXIT || keyCode === RemoteKey.HOME) {
       // Handle app exit
       console.log('Exit/Home key pressed');
