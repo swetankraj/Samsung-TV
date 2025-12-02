@@ -1,0 +1,61 @@
+name: Deploy quality-wb-app
+
+on:
+  push:
+    branches:
+      - quality
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Ensure AWS CLI v2 is installed
+        run: |
+          if ! aws --version; then
+            echo "Installing AWS CLI..."
+            curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "awscliv2.zip"
+            unzip -q awscliv2.zip
+            sudo ./aws/install
+          else
+            echo "AWS CLI already installed, updating..."
+            curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "awscliv2.zip"
+            unzip -q awscliv2.zip
+            sudo ./aws/install --update
+          fi
+          aws --version
+
+      - name: Deploy quality-wb-app via SSM
+        id: deploy
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          AWS_REGION: ap-south-1
+        run: |
+          COMMAND_ID=$(aws ssm send-command \
+            --instance-ids "i-06405e0402f80f62a" \
+            --document-name "AWS-RunShellScript" \
+            --comment "quality-wb-app version" \
+            --parameters 'commands=[
+            "sudo -u ubuntu bash -c \"cd /home/ubuntu/Samsung-TV && git reset --hard HEAD\"",
+            "sudo -u ubuntu bash -c \"cd /home/ubuntu/Samsung-TV && git clean -fd\"",
+            "sudo -u ubuntu bash -c \"cd /home/ubuntu/Samsung-TV && git pull https://lionsgatedeveloper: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@github.com/Lionsgate-Play-OTT-Platform/Samsung-TV.git quality\"",
+            "sudo -u ubuntu bash -c \"cd /home/ubuntu/Samsung-TV/lionsgate-web && npm i && npm run build && pm2 restart 0\""
+            ]'\
+            --region ap-south-1 \
+            --query "Command.CommandId" \
+            --output text)
+
+          echo "🕐 Waiting for command to finish (Command ID: $COMMAND_ID)..."
+          aws ssm wait command-executed --command-id "$COMMAND_ID" --instance-id "i-06405e0402f80f62a" --region ap-south-1
+
+          echo "✅ Command completed. Fetching output..."
+          aws ssm get-command-invocation \
+            --command-id "$COMMAND_ID" \
+            --instance-id "i-06405e0402f80f62a" \
+            --region ap-south-1 \
+            --query "{Status: Status, StdOut: StandardOutputContent, StdErr: StandardErrorContent}" \
+            --output text
