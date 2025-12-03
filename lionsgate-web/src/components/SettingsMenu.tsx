@@ -11,9 +11,8 @@ interface SettingsMenuProps {
 
 const menuItems = [
   "Profile",
-  "Subscriptions",
-  "Parental Control",
   "Account Status",
+  "Parental Control",
   "Devices",
   "Help",
   "Log out",
