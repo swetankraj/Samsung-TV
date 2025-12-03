@@ -360,6 +360,18 @@
   border-color: #dcec18;
 }
 
+.btn-explore {
+  background-color: transparent;
+  color: #ffffff;
+  border-color: #ffffff;
+}
+
+.btn-explore.focused {
+  background-color: #dcec18;
+  color: #000000;
+  border-color: #dcec18;
+}
+
 /* Responsive Adjustments */
 @media (max-height: 900px) {
   .activation-screen {
