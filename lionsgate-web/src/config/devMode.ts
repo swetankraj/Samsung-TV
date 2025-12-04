@@ -2,7 +2,7 @@
 
 export const DEV_MODE = {
   // Enable dev mode - set to false in production
-  enabled: true,
+  enabled: false,
   
   // Dev credentials
   dummyPhone: '8104568783',
