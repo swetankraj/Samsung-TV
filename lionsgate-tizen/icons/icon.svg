@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Background -->
+  <rect width="512" height="512" fill="#1a1a1a"/>
+  
+  <!-- Golden/Yellow accent bar (top) -->
+  <rect width="512" height="8" fill="#dcec18"/>
+  
+  <!-- Main text: LIONSGATE -->
+  <text x="256" y="180" font-family="Arial, sans-serif" font-size="72" font-weight="bold" text-anchor="middle" fill="#ffffff">
+    LIONSGATE
+  </text>
+  
+  <!-- Subtitle: PLAY -->
+  <text x="256" y="260" font-family="Arial, sans-serif" font-size="56" font-weight="bold" text-anchor="middle" fill="#dcec18">
+    PLAY
+  </text>
+  
+  <!-- Decorative line -->
+  <line x1="100" y1="290" x2="412" y2="290" stroke="#dcec18" stroke-width="3"/>
+  
+  <!-- Play button icon (triangle) -->
+  <polygon points="256,320 320,380 192,380" fill="#dcec18"/>
+  
+  <!-- Golden/Yellow accent bar (bottom) -->
+  <rect y="504" width="512" height="8" fill="#dcec18"/>
+</svg>
