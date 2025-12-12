@@ -15,7 +15,7 @@
     <!-- Using a 10-char package id 'lgplay0001' and application id 'lgplay0001.lionsgate' to satisfy schema -->
     <tizen:application id="lgplay0001.lionsgate"
                        package="lgplay0001"
-                       required_version="6.0"/>
+                       required_version="9.0"/>
 
     <name>Lionsgate Play TV</name>
     <author href="http://lionsgateplay.com" email="support@lionsgateplay.com">Lionsgate</author>
