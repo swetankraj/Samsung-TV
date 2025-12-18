@@ -8,7 +8,17 @@
     
     <!-- Preload Averta Std Font for better performance -->
     <link rel="preload" href="/fonts/AvertaStd-Regular.woff2" as="font" type="font/woff2" crossorigin />
-    <script type="text/javascript" src="$WEBAPIS/webapis/webapis.js"></script>
+    <!-- Conditionally load Tizen WebAPIs only if running on Tizen -->
+    <script>
+        // Check if running on Tizen TV
+        if (typeof tizen !== 'undefined' || navigator.userAgent.indexOf('Tizen') > -1) {
+            // Dynamically inject the webapis script
+            var script = document.createElement('script');
+            script.type = 'text/javascript';
+            script.src = '$WEBAPIS/webapis/webapis.js';
+            document.head.appendChild(script);
+        }
+    </script>
   </head>
   <body>
     <div id="root"></div>
